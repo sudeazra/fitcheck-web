@@ -8,10 +8,10 @@
 
   <link rel="icon" type="image/png" href="images/apple.png">
   <link rel="stylesheet" href="style.css">
-  <!-- 
+  <!--
   sekmede görünen küçük site logosu (favicon)
   rel: relation, dosyanın sekme ikonu olduğunu belirtir
-  type: görselin dosya formatını belirtir 
+  type: görselin dosya formatını belirtir
 -->
 
 </head>
@@ -26,12 +26,12 @@
 
   <main>
 
-    
+
     <section>
       <h2>Giriş Yap</h2>
 
-      <form action="feed.html">
-        <!--
+      <form id="login-form" novalidate> <!-- 🎥5️⃣ id: login.js formu bununla bulur · action kalktı: sayfaya gitmeyi artık login.js yapıyor · novalidate: boş alan kontrolü tarayıcıda değil JS'te -->
+         <!--
           kullanıcıdan bilgi alan alan
           "Giriş yap" basınca feed.html sayfasına gider
           simdilik sifre kontrolu yok ilerde js ile gelecek
@@ -51,6 +51,8 @@
           <input type="password" id="password" name="password" required>
         </p>
 
+        <p id="login-error"></p> <!-- 🎥5️⃣ hata mesajının yeri: başta boş, login.js hata olunca içine yazar -->
+
         <button type="submit">Giriş yap</button>
         <!-- type="submit": basınca formu gönderir (action gerceklesir yani) -->
 
@@ -60,7 +62,7 @@
     <section>
       <h2>Bu uygulama ne?</h2>
       <p>Befakegiller kombin paylaşma uygulaması. Her gün kombinini yükle, arkadaşlarının kombinlerine yorum yap ve günün en iyisine oy ver. </p>
-     
+
       <ul> <!-- sırasız liste-->
         <li>Günde birden fazla kombin paylaşabilirsin</li>
         <li>Arkadaşlarının kombinlerine yorum yapabilirsin</li>
@@ -75,5 +77,8 @@
     <p>FitCheck - ağ tabanlı programlama projesi</p>
   </footer>
   <script src="seed.js"></script>
+  <script src="storage.js"></script>
+  <script src="login.js"></script>
+  <!-- 🎥5️⃣ sıra önemli: seed (veri) → storage (veri işleri) → login (giriş kontrolü); kullanılan dosya önce yüklenir -->
 </body>
 </html>
