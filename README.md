@@ -26,13 +26,16 @@ Sunucu, veritabanı veya kurulum gerektirmez.
 ## Klasör yapısı
 - `style.css` — bütün sayfaların ortak stil dosyası
 - `seed.js` — başlangıç (örnek) verisi: 10 demo kullanıcı
+- `storage.js` — veri katmanı: localStorage işlemleri ve oturum
+- `login.js` — giriş formu doğrulaması
+- `session.js` — giriş kontrolü ve çıkış (akış, profil, geçmiş sayfaları)
 - `images/sample-fits/` — örnek kombin fotoğrafları (kullanıcı N'in kombinleri: sampleN, sampleN1, sampleN2 …)
 - `images/sample-profilepic/` — profil fotoğrafları (pfp1 … pfp10)
 - `images/apple.png` — site ikonu (favicon)
 
 ## Demo kullanıcıları
 sude, gece, zeynep, bahar, cevat, eylul, derin, ruya, oyku, peri
-Şifreler: kullanıcı adı + 123 (ör. sude → sude123). Giriş kontrolü 5. haftada eklenecek.
+Şifreler: kullanıcı adı + 123 (ör. sude → sude123).
 
 ## Notlar
 - Şifreler yalnızca demo içindir, gerçek şifre değildir.
@@ -61,3 +64,7 @@ Akıştaki "dünün kazananları" tablosu, oy verildiğinde anında değişsin d
 - Yapılanlar: Akıştaki kombin kartı başlığı ve profil bilgisi Flexbox ile düzenlendi; profil sayfasındaki bölümler kart görünümüne alındı; geçmiş sayfasında günler Grid ile iki sütuna dizildi; "Bugünün sıralaması" tablosuna stil verildi; medya sorgularıyla telefon görünümü düzenlendi (geçmiş tek sütun, başlık küçülüyor, form alanları ekrandan taşmıyor). JavaScript başlangıcı: 10 demo kullanıcının bilgileri `seed.js` dosyasında tanımlandı ve giriş sayfasına bağlandı.
 - Plandan sapma: giriş formu doğrulaması ve oturum açma/kapatma 5. haftaya kaydırıldı.
 - Öğrenilenler: Flexbox hizalama (`align-items`), class seçicisi, Grid (`grid-template-columns`, `fr`), tablo stili (`border-collapse`), medya sorguları, JavaScript nesne ve dizi, tarayıcı konsolu.
+
+### Hafta 5 (23–29 Kasım)
+- Yapılanlar: Giriş formu JavaScript ile doğrulanıyor (boş alan, hatalı kullanıcı adı veya şifre). Oturum açma ve kapatma eklendi; giriş yapmadan akış, profil ve geçmiş sayfalarına girilemiyor. Veri katmanı (`storage.js`) localStorage üzerinde kuruldu: örnek kullanıcılar ilk açılışta localStorage'a kopyalanıyor, giriş yapan kullanıcı burada tutuluyor.
+- Öğrenilenler: değişken, fonksiyon, if, `find`, DOM (`getElementById`, `textContent`), olaylar (`addEventListener`, `preventDefault`), localStorage, JSON, `async`/`await`.
