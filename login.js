@@ -1,4 +1,4 @@
-// FitCheck - giriş sayfası (index.html)
+// FitCheck - giriş sayfası (index.html)de var sadec bu. session da htmlde yok
 // Giriş formunu JavaScript ile doğrular, doğruysa oturumu açıp akışa gönderir.
 
 const loginForm = document.getElementById("login-form");
@@ -24,6 +24,24 @@ loginForm.addEventListener("submit", async function (e) {
   }
 
   // Doğru: oturumu aç, akışa git
-  await setSession(username);
+  await setSession(username); // kullanıcı adını currentuser olarak yazdım ve akısa gonderdim
   window.location.href = "feed.html";
 });
+
+
+// ----------------------------------------------------------------------
+// BİZİM YAZDIĞIMIZ FONKSİYONLAR
+//   Adı olan fonksiyon yok. addEventListener'a verilen function (e) { ... }
+//   isimsiz fonksiyon; form gönderilince tarayıcı onu çağırır.
+//
+// STORAGE.JS'TEN KULLANILANLAR
+//   getUser, setSession
+//
+// KULLANILAN HAZIR FONKSİYONLAR
+//   document.getElementById("...")       id'si verilen etiketi bulur
+//   form.addEventListener("submit", ...) form gönderilince fonksiyonu çalıştırır
+//   e.preventDefault()                   formun kendi gönderilmesini durdurur
+//   metin.trim()                         baştaki ve sondaki boşlukları siler
+//   .value, .textContent, window.location.href (fonksiyon değil, özellik)
+//                                        kutudaki yazı / etiketin yazısı / sayfa adresi
+// ----------------------------------------------------------------------

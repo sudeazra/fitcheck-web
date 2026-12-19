@@ -66,7 +66,7 @@ body {
   }
 
 
-/* Kutu modeli: genişliğe padding ve border dahil */
+/* Kutu modeli: genişliğe padding ve border dahil. tek bi kutunun kendi içinde ayarı */
 * {
     box-sizing: border-box;
   }
@@ -106,15 +106,15 @@ body {
   }
 
 
-
   /* Sayfa başlığı ve alt bilgi ortada */
 body > header,
 footer {
   text-align: center;
 }
 
-/* Ortak menü: Flexbox ile yan yana */
-nav ul {
+
+/* Ortak menü: Flexbox ile yan yana. kutuların birbirine göre konumları */
+nav ul {  /* ortak menunun yan yana olması.. */
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -124,7 +124,7 @@ nav ul {
   margin: 0;
 }
 
-nav a {
+nav a {/* linklerin gorunumu */
   display: block;
   padding: 8px 16px;
   background-color: var(--turkuaz-acik);
@@ -220,6 +220,7 @@ article > header small {
 table {
   width: 100%;
   border-collapse: collapse;
+  /* tek cizgi */
   background-color: var(--krem);
 }
 
@@ -232,6 +233,7 @@ td {
 }
 
 thead th {
+  /* baslık saturunun rengi */
   background-color: var(--acik-mavi);
 }
 

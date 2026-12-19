@@ -99,3 +99,10 @@ const SEED = {
     { voter: "oyku",   fitId: "fit15", daysAgo: 3 }
   ]
 };
+
+// ----------------------------------------------------------------------
+// FONKSİYONLAR
+// Bu dosyada fonksiyon yok, sadece veri var:
+//   SEED = { users, fits, comments, votes }
+//   storage.js ilk açılışta bu veriyi localStorage'a kopyalıyor.
+// ----------------------------------------------------------------------

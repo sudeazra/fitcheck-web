@@ -113,3 +113,33 @@ async function deleteComment(commentId) {
   const remaining = comments.filter(c => c.id !== commentId);
   localStorage.setItem("comments", JSON.stringify(remaining));
 }
+
+
+// ----------------------------------------------------------------------
+// BİZİM YAZDIĞIMIZ FONKSİYONLAR
+//   daysAgoToDate(n)      "n gün önce"yi "2026-12-17" gibi tarih metnine çevirir
+//   getToday()            bugünün tarihi
+//   getUsers()            bütün kullanıcıları verir
+//   getUser(ad)           adı verilen tek kullanıcıyı bulur (yoksa undefined)
+//   setSession(ad)        giriş yapan kişiyi kaydeder (currentUser)
+//   getSession()          şu an kim giriş yapmış (yoksa null)
+//   clearSession()        çıkış: currentUser'ı siler
+//   getFits()             bütün kombinleri verir
+//   getVotes()            bütün oyları verir
+//   getComments()         bütün yorumları verir
+//   addComment(fitId, user, text)   yeni yorumu id vererek listenin sonuna ekler
+//   deleteComment(id)     o id'li yorumu siler
+//
+// KULLANILAN HAZIR FONKSİYONLAR
+//   localStorage.getItem / setItem / removeItem   tarayıcı deposundan oku / yaz / sil
+//   JSON.stringify / JSON.parse                   diziyi metne çevir / metni diziye çevir
+//   liste.find(...)        koşula uyan ilk elemanı bulur
+//   liste.filter(...)      koşula uyanların hepsinden yeni liste yapar
+//   liste.forEach(...)     her eleman için bir iş yapar
+//   liste.push(x)          listenin sonuna ekler
+//   new Date()             şu anki tarih ve saat
+//   getDate / setDate / getMonth / getFullYear    tarihten gün / ay / yıl okur, günü ayarlar
+//   String(sayı)           sayıyı metne çevirir
+//   metin.padStart(2, "0") "5" yi "05" yapar
+//   Date.now()             şu anın milisaniye sayısı (yorum id'si için)
+// ----------------------------------------------------------------------
