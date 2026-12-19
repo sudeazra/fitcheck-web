@@ -8,6 +8,8 @@
 //   6. hafta  Yorumlar: ekle, listele, sil, yanıtla . "--- Yorum işlevleri"
 //   7. hafta  Fotoğraf yükleyerek kombin ekleme
 //             (tür ve boyut doğrulamalı) ............ "--- Kombin paylaşma"
+//   7. hafta  Kendi kombininin açıklamasını
+//             düzenleme ve silme .................... "--- Kendi kombinini düzenleme / silme"
 
 // Kartların konacağı yer: feed.html'deki <div id="fit-list">
 const fitList = document.getElementById("fit-list");
@@ -69,13 +71,23 @@ async function showFeed() {
       commentsHTML += "</ul>";
     }
 
+    // 🎥7️⃣ Düzenle / Sil butonları sadece kendi kombinimde çizilir (giriş yapan kişi = kombinin sahibi)
+    let ownerButtons = "";
+    if (fit.user === currentUser) {
+      ownerButtons = `
+        <p>
+          <button type="button" class="edit-fit">Düzenle</button>
+          <button type="button" class="delete-fit">Sil</button>
+        </p>`;
+    }
+    
     // Kart: feed.html'deki elle yazılmış kartın aynısı, değişen yerlere veri konuyor
     const article = document.createElement("article");
     article.innerHTML = `
       <header>
         <img src="${user.avatar}" alt="${fit.user} profil fotoğrafı" width="40" height="40">
         <div>
-          <a href="profile.html">${fit.user}</a>
+          <a href="profile.html?user=${fit.user}">${fit.user}</a>
           <small>bugün ${fit.time}</small>
         </div>
       </header>
@@ -83,6 +95,7 @@ async function showFeed() {
       <img src="${fit.photo}" alt="${fit.user} kombini" width="300">
 
       <p>${escapeHTML(fit.caption)}</p>
+      ${ownerButtons}
 
       <p>
         <button type="button">Günün en iyisi seç</button>
@@ -133,6 +146,28 @@ async function showFeed() {
         showFeed();
       });
     });
+
+    // --- Kendi kombinini düzenleme / silme ---
+    // 🎥7️⃣ Plan 7. hafta "kendi kombininin açıklamasını düzenleme ve kombini silme".
+    // Butonlar sadece kendi kartımda var; başkasının kartında editButton boş (null) olur, if'in içine girilmez.
+    const editButton = article.querySelector(".edit-fit");
+    const deleteFitButton = article.querySelector(".delete-fit");
+    if (editButton) {
+      // Düzenle: tarayıcının küçük penceresinde yeni açıklamayı sor; İptal'e basılırsa (null) bir şey yapma
+      editButton.addEventListener("click", async function () {
+        const newCaption = prompt("Yeni açıklama:", fit.caption);
+        if (newCaption === null) return;
+        await updateFit(fit.id, newCaption.trim());
+        showFeed(); //guncel veriyi seede yazdıktan sonra sayfayı yeniliyor
+      });
+
+      // Sil: önce onay sor; Tamam'a basılırsa kombini (yorumları ve oylarıyla) sil
+      deleteFitButton.addEventListener("click", async function () {
+        if (!confirm("Bu kombin silinsin mi? Yorumları ve oyları da silinecek.")) return;
+        await deleteFit(fit.id);
+        showFeed();
+      });
+    }
 
     fitList.appendChild(article);   // kartı sayfaya ekle
   });
@@ -202,13 +237,13 @@ fitForm.addEventListener("submit", async function (e) {
 // BİZİM YAZDIĞIMIZ FONKSİYONLAR
 //   escapeHTML(metin)     kullanıcı yazısındaki < > işaretlerini zararsız yapar
 //   showFeed()            bugünün kombinlerini kart olarak çizer, yorum butonlarını
-//                         çalıştırır; yorum/kombin eklenince, yorum silinince tekrar çağrılır
+//                         çalıştırır; yorum/kombin eklenince, düzenlenince, silinince tekrar çağrılır
 //   (isimsiz) change      🎥7️⃣ fotoğraf seçilince tür + boyut kontrolü ve önizleme
 //   (isimsiz) submit      🎥7️⃣ Paylaş: fotoğraf seçildi mi, addFit, akışı yeniden çiz
 //
 // STORAGE.JS'TEN KULLANILANLAR
 //   getFits, getUsers, getVotes, getComments, getSession, getToday,
-//   addComment, deleteComment, addFit (🎥7️⃣)
+//   addComment, deleteComment, addFit, updateFit, deleteFit (🎥7️⃣)
 //
 // KULLANILAN HAZIR FONKSİYONLAR
 //   document.getElementById("fit-list")  kartların konacağı yeri bulur
@@ -229,6 +264,9 @@ fitForm.addEventListener("submit", async function (e) {
 //   🎥7️⃣ reader.readAsDataURL(file)      dosyayı img src'ye konabilen metne çevirir;
 //                                         bitince "load" olayı olur, sonuç reader.result'ta
 //   🎥7️⃣ form.reset()                    formdaki kutuları boşaltır
+//   🎥7️⃣ prompt("soru", "eski yazı")      küçük pencerede yazı sorar; Tamam → yazılan, İptal → null
+//   🎥7️⃣ confirm("soru")                  Tamam / İptal penceresi; Tamam → true, İptal → false
 //   .innerHTML, .textContent, .dataset, .length (fonksiyon değil, özellik)
 //        içine HTML yaz / yazı yaz / data- bilgisini oku / kaç eleman var
+
 // ----------------------------------------------------------------------

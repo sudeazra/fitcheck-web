@@ -7,6 +7,7 @@
 //   6. hafta  Akışın verisi (kombin, yorum, oy) ............... "--- Tarih ---" + ilk açılış kopyaları, getFits / getVotes
 //   6. hafta  Yorumlar: ekleme, listeleme, silme .............. "--- Yorumlar ---"
 //   7. hafta  Fotoğraf yükleyerek kombin ekleme ............... "--- Kombinler ---" → addFit
+//   7. hafta  Kendi kombininin açıklamasını düzenleme, silme .. "--- Kombinler ---" → updateFit, deleteFit
 
 // İlk açılış: localStorage'da kullanıcılar yoksa örnek veriyi (SEED) kopyala
 if (localStorage.getItem("users") === null) {
@@ -83,7 +84,7 @@ async function clearSession() {
 
 // --- Kombinler ---
 // 🎥6️⃣ Plan 6. hafta "akışın verilerden oluşturulması": feed.js kartları bu listeden çizer.
-// 🎥7️⃣ Plan 7. hafta "kombin ekleme": addFit. (Düzenleme ve silme de 7. haftada buraya eklenecek.)
+// 🎥7️⃣ Plan 7. hafta: kombin ekleme (addFit), açıklamayı düzenleme (updateFit), silme (deleteFit).
 
 // Bütün kombinleri döndürür
 async function getFits() {
@@ -99,6 +100,28 @@ async function addFit(user, photo, caption) {
   const time = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
   fits.push({ id: "fit" + Date.now(), user: user, date: getToday(), time: time, photo: photo, caption: caption });
   localStorage.setItem("fits", JSON.stringify(fits));
+}
+
+// 🎥7️⃣ id'si verilen kombinin açıklamasını değiştirir (feed.js'teki Düzenle butonu çağırır).
+// find, listedeki kombinin kendisini verir; onun caption'ını değiştirince listedeki de değişir.
+async function updateFit(fitId, newCaption) {
+  const fits = await getFits();
+  const fit = fits.find(f => f.id === fitId);
+  fit.caption = newCaption;
+  localStorage.setItem("fits", JSON.stringify(fits));
+}
+
+// 🎥7️⃣ id'si verilen kombini siler; o kombine ait yorumları ve oyları da siler (sahipsiz kayıt kalmasın).
+// Üçünde de aynı yöntem: filter ile "bu kombine ait olmayanları" tut, listeyi geri yaz.
+async function deleteFit(fitId) {
+  const fits = await getFits();
+  localStorage.setItem("fits", JSON.stringify(fits.filter(f => f.id !== fitId)));
+
+  const comments = await getComments();
+  localStorage.setItem("comments", JSON.stringify(comments.filter(c => c.fitId !== fitId)));
+
+  const votes = await getVotes();
+  localStorage.setItem("votes", JSON.stringify(votes.filter(v => v.fitId !== fitId)));
 }
 
 // --- Oylar ---
@@ -143,6 +166,8 @@ async function deleteComment(commentId) {
 //   clearSession()        çıkış: currentUser'ı siler
 //   getFits()             bütün kombinleri verir
 //   addFit(user, photo, caption)    🎥7️⃣ yeni kombini (bugün, şu anki saatle) listenin sonuna ekler
+//   updateFit(fitId, caption)       🎥7️⃣ o kombinin açıklamasını değiştirir
+//   deleteFit(fitId)                🎥7️⃣ kombini, yorumlarını ve oylarını siler
 //   getVotes()            bütün oyları verir
 //   getComments()         bütün yorumları verir
 //   addComment(fitId, user, text)   yeni yorumu id vererek listenin sonuna ekler
