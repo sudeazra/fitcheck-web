@@ -29,7 +29,7 @@ Sunucu, veritabanı veya kurulum gerektirmez.
 - `storage.js` — veri katmanı: localStorage işlemleri ve oturum
 - `login.js` — giriş formu doğrulaması
 - `session.js` — giriş kontrolü ve çıkış (akış, profil, geçmiş sayfaları)
-- `feed.js — akış sayfası: bugünün kombin kartlarını verilerden oluşturur; yorum ekleme, silme ve yanıtlama
+- `feed.js` — akış sayfası: bugünün kombin kartlarını verilerden oluşturur; yorumlar (ekleme, silme, yanıtlama); kombin paylaşma (fotoğraf kontrolü ve önizleme); kendi kombinini düzenleme ve silme
 - `images/sample-fits/` — örnek kombin fotoğrafları (kullanıcı N'in kombinleri: sampleN, sampleN1, sampleN2 …)
 - `images/sample-profilepic/` — profil fotoğrafları (pfp1 … pfp10)
 - `images/apple.png` — site ikonu (favicon)
@@ -45,6 +45,7 @@ sude, gece, zeynep, bahar, cevat, eylul, derin, ruya, oyku, peri
 - Örnek veriler (seed.js) site ilk açıldığında localStorage'a kopyalanır.
 Örnek veriye dönmek için tarayıcının geliştirici araçlarında Application → Local Storage → Clear yapılabilir.
 - Akış sayfası verilerden oluşturuluyor. Sıralama tablosu, profil ve geçmiş sayfalarındaki veriler şimdilik örnek (elle yazılmış) verilerdir; ilerleyen haftalarda verilerden oluşturulacaktır.
+- Yüklenen fotoğraflar localStorage'da metne dönüştürülerek saklanır. Fotoğraf en fazla 500 KB olabilir; tarayıcının alanı sınırlı olduğu için birkaç fotoğraftan sonra yer dolabilir (Clear ile sıfırlanır).
 
 ## Haftalık İlerleme
 
@@ -72,5 +73,10 @@ Akıştaki "dünün kazananları" tablosu, oy verildiğinde anında değişsin d
 - Öğrenilenler: değişken, fonksiyon, if, `find`, DOM (`getElementById`, `textContent`), olaylar (`addEventListener`, `preventDefault`), localStorage, JSON, `async`/`await`.
 
 ### Hafta 6 
-Not: Bu haftanın son günü, bölümden bir hocamızın danışmanlığında hazırladığımız makalenin bir yarışmaya son başvuru tarihine denk geldi. O hafta işleri yetiştiremediğim için 6. haftanın işleri sonraki günlerde yapıldı ve 19 Aralık'ta GitHub'a gönderildi; videosu da geç yüklendi.
-Yapılanlar: Akış sayfasındaki kombin kartları artık elle yazılmıyor; bugünün kombinleri localStorage'daki verilerden JavaScript ile oluşturuluyor (feed.js). Örnek veriye (seed.js) kullanıcıların kombinleri, yorumları ve oyları eklendi; site ilk açıldığında bunlar da localStorage'a kopyalanıyor ve "kaç gün önce" bilgisi gerçek tarihe çevriliyor. Yorumlar: yorum ekleme (boş yorum JavaScript ile engelleniyor), listeleme, kendi yorumunu silme ve "Yanıtla" ile @kullanıcı yanıtlama.
+- Not: Bu haftanın son günü, bölümden bir hocamızın danışmanlığında hazırladığımız makalenin bir yarışmaya son başvuru tarihine denk geldi. O hafta işleri yetiştiremediğim için 6. haftanın işleri sonraki günlerde yapıldı ve 19 Aralık'ta GitHub'a gönderildi; videosu da geç yüklendi.
+- Yapılanlar: Akış sayfasındaki kombin kartları artık elle yazılmıyor; bugünün kombinleri localStorage'daki verilerden JavaScript ile oluşturuluyor (feed.js). Örnek veriye (seed.js) kullanıcıların kombinleri, yorumları ve oyları eklendi; site ilk açıldığında bunlar da localStorage'a kopyalanıyor ve "kaç gün önce" bilgisi gerçek tarihe çevriliyor. Yorumlar: yorum ekleme (boş yorum JavaScript ile engelleniyor), listeleme, kendi yorumunu silme ve "Yanıtla" ile @kullanıcı yanıtlama.
+
+### Hafta 7
+- Not: 6. haftadaki gecikme nedeniyle bu haftanın işleri de geç yapıldı
+- Yapılanlar: Akıştaki "Bugünün kombinini paylaş" formu çalışır hale geldi: fotoğraf seçilince türü (sadece resim) ve boyutu (en fazla 500 KB) JavaScript ile kontrol ediliyor, uygunsa fotoğraf önizleniyor; Paylaş'a basınca fotoğraf metne (base64) çevrilip localStorage'a kaydediliyor ve kombin akışa ekleniyor. Kullanıcı kendi kombininin açıklamasını düzenleyebiliyor ve kombinini silebiliyor (silinen kombinin yorumları ve oyları da siliniyor). Paylaşma formunun görünümü yenilendi. Kombin kartlarındaki kullanıcı adları o kişinin profil adresine bağlandı.
+- Öğrenilenler: FileReader, base64 (data URL), dosya türü ve boyutu kontrolü, `prompt` ve `confirm`, CSS `::before` / `::after`.

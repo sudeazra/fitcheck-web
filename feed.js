@@ -73,7 +73,7 @@ async function showFeed() {
 
     // 🎥7️⃣ Düzenle / Sil butonları sadece kendi kombinimde çizilir (giriş yapan kişi = kombinin sahibi)
     let ownerButtons = "";
-    if (fit.user === currentUser) {
+    if (fit.user === currentUser) { //sadeece fit sahibne bunlar goruncek
       ownerButtons = `
         <p>
           <button type="button" class="edit-fit">Düzenle</button>
