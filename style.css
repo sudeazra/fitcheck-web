@@ -1,176 +1,85 @@
 /* FitCheck - ortak stil dosyası */
 
 body {
-    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
-    line-height: 1.5;
-    background-color: var(--bej);
-    color: var(--yazi);
-  }
-  
-  h1 {
-    font-family: "Noteworthy", "Snell Roundhand", "Ink Free", "Segoe Print", "Segoe Script", "Brush Script MT", cursive;
-    font-size: 3rem;
-    font-weight: 700;
-  }
-  
-  h2 {
-    font-family: "Chalkboard SE", "Chalkboard", "Comic Sans MS", "Segoe Print", sans-serif;
-    font-size: 1.6rem;
-  }
-  
-  h3 {
-    font-size: 1.2rem;
-  }
-  
-  h4 {
-    font-size: 1rem;
-  }
-  
-  button,
-  input,
-  select,
-  textarea {
-    font-family: inherit;
-    font-size: 1rem;
-  }
-  
-  small {
-    font-size: 0.85rem;
-  }
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  background-color: var(--bej);
+  color: var(--yazi);
+}
+
+h1 {
+  font-family: "Noteworthy", "Snell Roundhand", "Ink Free", "Segoe Print", "Segoe Script", "Brush Script MT", cursive;
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-family: "Chalkboard SE", "Chalkboard", "Comic Sans MS", "Segoe Print", sans-serif;
+  font-size: 1.6rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+h4 {
+  font-size: 1rem;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+small {
+  font-size: 0.85rem;
+}
 
 
 
-  
+
 /* Renk paleti */
 :root {
-    --bej: #f5ede0;
-    --krem: #fffaf4;
-    --yazi: #3a3330;
-    --pembe-koyu: #b03a66;
-    --pembe-acik: #f8c8d8;
-    --turkuaz: #1a7a71;
-    --turkuaz-acik: #5cc4b8;
-    --fistik: #c5dd8f;
-    --pastel-yesil: #cdebd3;
-    --acik-mavi: #cfe7f3;
-    --yazi-soluk: #6e6360;
-  }
-  
-  h1,
-  h2 {
-    color: var(--pembe-koyu);
-  }
-  
-  a {
-    color: var(--turkuaz);
-  }
+  --bej: #f5ede0;
+  --krem: #fffaf4;
+  --yazi: #3a3330;
+  --pembe-koyu: #b03a66;
+  --pembe-acik: #f8c8d8;
+  --turkuaz: #1a7a71;
+  --turkuaz-acik: #5cc4b8;
+  --fistik: #c5dd8f;
+  --pastel-yesil: #cdebd3;
+  --acik-mavi: #cfe7f3;
+  --yazi-soluk: #6e6360;
+}
+
+h1,
+h2 {
+  color: var(--pembe-koyu);
+}
+
+a {
+  color: var(--turkuaz);
+}
 
 
 /* Kutu modeli: genişliğe padding ve border dahil. tek bi kutunun kendi içinde ayarı */
 * {
-    box-sizing: border-box;
-  }
-  
-  /* Sayfa içeriği ortada */
-  main {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 0 16px;
-  }
-  
-  /* Kombin kartı */
-  article {
-    background-color: var(--krem);
-    border: 1px solid var(--pembe-acik);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 24px;
-  }
-  
-  /* Kart içindeki yorumlar bölümü */
-  article section {
-    background-color: var(--pastel-yesil);
-    border-radius: 8px;
-    padding: 12px;
-    margin-top: 12px;
-  }
-  
-  /* Butonlar */
-  button {
-    background-color: var(--pembe-acik);
-    color: var(--yazi);
-    border: none;
-    border-radius: 8px;
-    padding: 6px 12px;
-    cursor: pointer;
-  }
-
-
-  /* Sayfa başlığı ve alt bilgi ortada */
-body > header,
-footer {
-  text-align: center;
+  box-sizing: border-box;
 }
 
-
-/* Ortak menü: Flexbox ile yan yana. kutuların birbirine göre konumları */
-nav ul {  /* ortak menunun yan yana olması.. */
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
+/* Sayfa içeriği ortada */
+main {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 16px;
 }
 
-nav a {/* linklerin gorunumu */
-  display: block;
-  padding: 8px 16px;
-  background-color: var(--turkuaz-acik);
-  color: var(--yazi);
-  border-radius: 20px;
-  text-decoration: none;
-}
-
-nav a:hover {
-  background-color: var(--pembe-acik);
-}
-
-
-
-/* Kombin kartı başlığı: avatar solda, isim ve saat sağda alt alta */
-article > header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-article > header img {
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-article > header a {
-  display: block;
-  font-weight: bold;
-  color: var(--yazi);
-  text-decoration: none;
-}
-
-article > header a:hover {
-  text-decoration: underline;
-}
-
-article > header small {
-  display: block;
-  color: var(--yazi-soluk);
-}
-
-
-/* Profil sayfası: bölümler kart görünümünde */
-.kart {
+/* Kombin kartı */
+article {
   background-color: var(--krem);
   border: 1px solid var(--pembe-acik);
   border-radius: 12px;
@@ -178,87 +87,286 @@ article > header small {
   margin-bottom: 24px;
 }
 
+/* Kart içindeki yorumlar bölümü */
+article section {
+  background-color: var(--pastel-yesil);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+/* Butonlar */
+button {
+  background-color: var(--pembe-acik);
+  color: var(--yazi);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+
+/* Sayfa başlığı ve alt bilgi ortada */
+body > header,
+footer {
+text-align: center;
+}
+
+
+/* Ortak menü: Flexbox ile yan yana. kutuların birbirine göre konumları */
+nav ul {  /* ortak menunun yan yana olması.. */
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 12px;
+list-style: none;
+padding: 0;
+margin: 0;
+}
+
+nav a {/* linklerin gorunumu */
+display: block;
+padding: 8px 16px;
+background-color: var(--turkuaz-acik);
+color: var(--yazi);
+border-radius: 20px;
+text-decoration: none;
+}
+
+nav a:hover {
+background-color: var(--pembe-acik);
+}
+
+
+
+/* Kombin kartı başlığı: avatar solda, isim ve saat sağda alt alta */
+article > header {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 12px;
+}
+
+article > header img {
+border-radius: 50%;
+object-fit: cover;
+}
+
+article > header a {
+display: block;
+font-weight: bold;
+color: var(--yazi);
+text-decoration: none;
+}
+
+article > header a:hover {
+text-decoration: underline;
+}
+
+article > header small {
+display: block;
+color: var(--yazi-soluk);
+}
+
+
+/* Profil sayfası: bölümler kart görünümünde */
+.kart {
+background-color: var(--krem);
+border: 1px solid var(--pembe-acik);
+border-radius: 12px;
+padding: 16px;
+margin-bottom: 24px;
+}
+
 .kart h2 {
-  margin-top: 0;
+margin-top: 0;
 }
 
 /* Profil bilgisi: foto solda, isim ve bio sağda */
 .profil-kart {
-  display: flex;
-  align-items: center;
-  gap: 20px;
+display: flex;
+align-items: center;
+gap: 20px;
 }
 
 .profil-kart img {
-  border-radius: 50%;
-  object-fit: cover;
+border-radius: 50%;
+object-fit: cover;
 }
 
 .profil-kart h3,
 .profil-kart p {
-  margin: 0;
+margin: 0;
 }
 
 .profil-kart h3 {
-  font-size: 1.5rem;
+font-size: 1.5rem;
 }
 
 
 /* Geçmiş sayfası: günler Grid ile 2 sütun */
 .gecmis-gunler {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 16px;
 }
 
 .gecmis-gunler h2 {
-  grid-column: 1 / -1;
+grid-column: 1 / -1;
 }
 
 
 /* Bugünün sıralaması tablosu */
 table {
-  width: 100%;
-  border-collapse: collapse;
-  /* tek cizgi */
-  background-color: var(--krem);
+width: 100%;
+border-collapse: collapse;
+/* tek cizgi */
+background-color: var(--krem);
 }
 
 th,
 td {
-  border: 1px solid var(--pembe-acik);
-  padding: 8px;
-  text-align: center;
-  vertical-align: middle;
+border: 1px solid var(--pembe-acik);
+padding: 8px;
+text-align: center;
+vertical-align: middle;
 }
 
 thead th {
-  /* baslık saturunun rengi */
-  background-color: var(--acik-mavi);
+/* baslık saturunun rengi */
+background-color: var(--acik-mavi);
 }
 
 td img {
-  display: block;
-  margin: 0 auto;
-  border-radius: 6px;
+display: block;
+margin: 0 auto;
+border-radius: 6px;
+}
+
+
+/* ================= 🎥7️⃣ KOMBİN PAYLAŞMA KUTUSU (feed.html 1. bölüm) =================
+ Plan 7. hafta "kombin ekleme": form krem bir kart; köşelerde kareli bant;
+ fotoğraf seçme yeri kesik çizgili kutu (seçilen foto burada önizlenir). */
+.paylas-kart {
+position: relative;            /* bantlar bu karta göre yerleşsin */
+background-color: var(--krem);
+border: 1px solid var(--pembe-acik);
+border-radius: 12px;
+padding: 20px 16px 16px;
+}
+
+/* 🎥Köşelerdeki kareli bantlar: kartın önüne/arkasına eklenen iki boş süs kutusu */
+.paylas-kart::before,
+.paylas-kart::after {
+content: "";
+position: absolute;
+top: -10px;
+width: 70px;
+height: 22px;
+background-color: rgba(248, 200, 216, 0.9);
+background-image:
+  linear-gradient(rgba(255, 255, 255, 0.5) 50%, transparent 50%),
+  linear-gradient(90deg, rgba(255, 255, 255, 0.5) 50%, transparent 50%);
+background-size: 8px 8px;
+}
+.paylas-kart::before {
+left: 18px;
+transform: rotate(-9deg);
+}
+.paylas-kart::after {
+right: 18px;
+transform: rotate(7deg);
+}
+
+/* 🎥Fotoğraf seçme kutusu (label): simge ve yazılar alt alta, ortada */
+#photo-box {
+display: flex;
+flex-direction: column; /*flexboxla dikey dizilir*/
+align-items: center;
+justify-content: center;
+gap: 4px;
+min-height: 170px;
+padding: 12px;
+border: 2px dashed var(--pembe-acik);
+border-radius: 12px;
+background-color: white;
+text-align: center;
+cursor: pointer;
+}
+
+#photo-box:hover {  /* fare ustune gelince koyu renk olsun */
+border-color: var(--pembe-koyu);
+}
+
+#photo-box svg,
+#photo-box b {
+color: var(--pembe-koyu);  /* kamera simgesi svg ve alttaki yazı */
+}
+
+#photo-box small {
+color: var(--yazi-soluk);
+}
+
+#photo-box img {
+max-width: 100%;
+max-height: 260px;
+border-radius: 10px;
+}
+
+/*🎥 --- Asıl dosya kutusu gizli ---
+     Tarayıcının gri "Dosya seç" butonu görünmesin; görünen kısım yukarıdaki kutu (label).
+     Gizli olsa da çalışıyor: label'a tıklamak onu açıyor. */#fit-photo {
+display: none;
+}
+
+.aciklama-etiketi {
+display: block;
+margin: 12px 0 4px;
+color: var(--yazi-soluk);
+}
+
+/* 🎥Açıklama kutusu + Paylaş butonu yan yana; yazma kutusu kalan genişliği kaplar (flex 1) */
+.paylas-satir {
+display: flex;
+gap: 8px;
+}
+
+.paylas-satir input {
+flex: 1;
+padding: 8px 10px;
+border: 1.5px solid var(--pembe-acik);
+border-radius: 8px;
+}
+
+.paylas-satir button {
+background-color: var(--pembe-koyu);
+color: white;
+font-weight: bold;
+padding: 8px 18px;
+}
+
+#fit-error {
+color: var(--pembe-koyu);
+font-weight: bold;
+margin: 8px 0 0;
 }
 
 
 /* Mobil uyum: ekran 600px'ten darsa */
 @media (max-width: 600px) {
-  h1 {
-    font-size: 2.2rem;
-  }
+h1 {
+  font-size: 2.2rem;
+}
 
-  .gecmis-gunler {
-    grid-template-columns: 1fr;
-  }
+.gecmis-gunler {
+  grid-template-columns: 1fr;
+}
 
-  textarea {
-    width: 100%;
-  }
+textarea {
+  width: 100%;
+}
 
-  input {
-    max-width: 100%;
-  }
+input {
+  max-width: 100%;
+}
 }

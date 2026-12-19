@@ -23,7 +23,6 @@
         <li><a href="history.html">Geçmiş</a></li>
 
         <li><a href="index.html" id="logout-link">Çıkış</a></li> <!-- 🎥5️⃣ id: session.js bu linki bulup tıklanınca oturumu kapatır -->
-        <!-- giriş sayfasına gidiyor degişecek -->
         
       </ul>
     </nav>
@@ -35,23 +34,36 @@
     <section>
       <h2>Bugünün kombinini paylaş</h2>
 
-      <form>
-        <!-- action yok ama değişecek -->
-        <p>
-          <label for="fit-photo">Fotoğraf seç</label><br>
-          <input type="file" id="fit-photo" name="fit-photo" accept="image/*" required>
+      <form id="fit-form" class="paylas-kart" novalidate>
+        <!-- 🎥7️⃣ Plan 7. hafta "kombin ekleme": feed.js bu formu id ile bulup gönderilmesini dinliyor.
+             novalidate: doğrulamayı (tür + boyut) tarayıcı değil JS yapıyor. Görünüş: style.css "KOMBİN PAYLAŞMA KUTUSU". -->
+
+        <label for="fit-photo" id="photo-box">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="7" width="18" height="13" rx="2" />
+            <path d="M8 7 L9.5 4 H14.5 L16 7" />
+            <circle cx="12" cy="13.5" r="3.5" />
+          </svg>
+          <b>Fotoğraf seçmek için tıkla</b>
+          <small>Sadece resim dosyası · en fazla 500 KB</small>
+        </label>
+        <!-- 🎥7️⃣ Kesik çizgili kutu = fotoğraf input'unun label'ı: tıklayınca dosya penceresi açılır.
+             Seçilen fotoğraf feed.js ile bu kutunun içinde gösteriliyor. svg: kodla çizdiğimiz kamera simgesi. -->
+
+        <input type="file" id="fit-photo" name="fit-photo" accept="image/*" required>
           <!--
             type="file": bilgisayardan/telefondan dosya seçtirir.
             accept="image/*": sadece resim dosyaları seçilebilir.
           -->
-        </p>
+        <!-- 🎥7️⃣ Asıl dosya kutusu CSS ile gizli; görünen kısım yukarıdaki label. -->
 
-        <p>
-          <label for="fit-caption">Açıklama (isteğe bağlı)</label><br>
+        <label for="fit-caption" class="aciklama-etiketi">Açıklama (isteğe bağlı)</label>
+        <div class="paylas-satir">
           <input type="text" id="fit-caption" name="fit-caption" placeholder="ör. bugün sade takıldım">
-        </p>
+          <button type="submit">Paylaş</button>
+        </div>
 
-        <button type="submit">Paylaş</button>
+        <p id="fit-error"></p> <!-- 🎥7️⃣ hata mesajının yeri (yorumdaki .comment-error gibi) -->
       </form>
     </section>
 

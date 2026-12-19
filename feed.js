@@ -2,6 +2,12 @@
 // 🎥6️⃣ Plan 6. hafta "akışın verilerden oluşturulması": bugünün kombin kartları elle yazılmıyor,
 // localStorage'daki veriden (storage.js) JS ile üretiliyor.
 // 🎥6️⃣ Plan 6. hafta "yorumlar": ekleme (boş yorum kontrolü), listeleme, kendi yorumunu silme, @kullanıcı ile yanıtlama.
+//
+// PLAN → NEREDE (Cmd + F ile başlığı arat)
+//   6. hafta  Akışın verilerden oluşturulması ...... showFeed (1–4 numaralı adımlar)
+//   6. hafta  Yorumlar: ekle, listele, sil, yanıtla . "--- Yorum işlevleri"
+//   7. hafta  Fotoğraf yükleyerek kombin ekleme
+//             (tür ve boyut doğrulamalı) ............ "--- Kombin paylaşma"
 
 // Kartların konacağı yer: feed.html'deki <div id="fit-list">
 const fitList = document.getElementById("fit-list");
@@ -135,15 +141,74 @@ async function showFeed() {
 showFeed();
 
 
+// --- Kombin paylaşma ---
+// 🎥7️⃣ Plan 7. hafta "fotoğraf yükleyerek kombin ekleme (tür ve boyut doğrulamalı)".
+// Fotoğraf seçilince: resim mi, 500 KB'tan küçük mü kontrol edilir; uygunsa kutuda önizlenir.
+// Paylaş'a basınca: fotoğraf yoksa hata; varsa addFit ile kaydedilir, akış yeniden çizilir.
+const fitForm = document.getElementById("fit-form");
+const photoInput = document.getElementById("fit-photo");
+const captionInput = document.getElementById("fit-caption");
+const photoBox = document.getElementById("photo-box");
+const fitError = document.getElementById("fit-error");
+const emptyBoxHTML = photoBox.innerHTML;   // kutunun ilk hali (kamera + yazılar); sıfırlarken geri konur
+const MAX_SIZE = 500 * 1024;               // 500 KB (bayt olarak)
+let photoData = "";                        // seçilen fotoğrafın yazıya çevrilmiş hali (kaydedilecek olan)
+
+// Fotoğraf seçilince: tür ve boyut kontrolü, uygunsa önizleme
+photoInput.addEventListener("change", function () {
+  const file = photoInput.files[0];
+  photoData = "";
+  fitError.textContent = "";
+  photoBox.innerHTML = emptyBoxHTML;
+
+  if (!file) return;   // pencere kapatıldı, dosya seçilmedi
+  if (!file.type.startsWith("image/")) {
+    fitError.textContent = "Sadece resim dosyası seçebilirsin.";
+    photoInput.value = "";
+    return;
+  }
+  if (file.size > MAX_SIZE) {
+    fitError.textContent = "Fotoğraf çok büyük (en fazla 500 KB).";
+    photoInput.value = "";
+    return;
+  }
+
+  // Dosyayı localStorage'a yazılabilecek metne (base64) çevir; bitince kutuda göster
+  const reader = new FileReader();
+  reader.addEventListener("load", function () {
+    photoData = reader.result;
+    photoBox.innerHTML = `<img src="${photoData}" alt="Seçilen fotoğraf"><small>Değiştirmek için tıkla</small>`;
+  });
+  reader.readAsDataURL(file);
+});
+
+// Paylaş: fotoğraf yoksa hata; varsa kaydet, formu sıfırla, akışı yeniden çiz
+fitForm.addEventListener("submit", async function (e) {
+  e.preventDefault();
+  if (photoData === "") {
+    fitError.textContent = "Önce bir fotoğraf seç.";
+    return;
+  }
+  const currentUser = await getSession();
+  await addFit(currentUser, photoData, captionInput.value.trim());
+  fitForm.reset();
+  photoData = "";
+  photoBox.innerHTML = emptyBoxHTML;
+  showFeed();
+});
+
+
 // ----------------------------------------------------------------------
 // BİZİM YAZDIĞIMIZ FONKSİYONLAR
 //   escapeHTML(metin)     kullanıcı yazısındaki < > işaretlerini zararsız yapar
 //   showFeed()            bugünün kombinlerini kart olarak çizer, yorum butonlarını
-//                         çalıştırır; yorum eklenince/silinince tekrar çağrılır
+//                         çalıştırır; yorum/kombin eklenince, yorum silinince tekrar çağrılır
+//   (isimsiz) change      🎥7️⃣ fotoğraf seçilince tür + boyut kontrolü ve önizleme
+//   (isimsiz) submit      🎥7️⃣ Paylaş: fotoğraf seçildi mi, addFit, akışı yeniden çiz
 //
 // STORAGE.JS'TEN KULLANILANLAR
 //   getFits, getUsers, getVotes, getComments, getSession, getToday,
-//   addComment, deleteComment
+//   addComment, deleteComment, addFit (🎥7️⃣)
 //
 // KULLANILAN HAZIR FONKSİYONLAR
 //   document.getElementById("fit-list")  kartların konacağı yeri bulur
@@ -157,6 +222,13 @@ showFeed();
 //   metin.trim()                         boş yorum kontrolü
 //   metin.replaceAll(a, b)               escapeHTML'de işaretleri değiştirir
 //   input.focus()                        imleci yorum kutusuna götürür
+//   🎥7️⃣ input.files[0]                  dosya kutusunda seçilen dosya (yoksa undefined)
+//   🎥7️⃣ file.type / file.size           dosyanın türü ("image/jpeg") / boyutu (bayt)
+//   🎥7️⃣ metin.startsWith("image/")      metin bununla mı başlıyor (resim mi kontrolü)
+//   🎥7️⃣ new FileReader()                dosyayı okuyan hazır araç
+//   🎥7️⃣ reader.readAsDataURL(file)      dosyayı img src'ye konabilen metne çevirir;
+//                                         bitince "load" olayı olur, sonuç reader.result'ta
+//   🎥7️⃣ form.reset()                    formdaki kutuları boşaltır
 //   .innerHTML, .textContent, .dataset, .length (fonksiyon değil, özellik)
 //        içine HTML yaz / yazı yaz / data- bilgisini oku / kaç eleman var
 // ----------------------------------------------------------------------

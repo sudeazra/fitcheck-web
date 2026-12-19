@@ -1,6 +1,12 @@
 // FitCheck - veri katmanı
 // Veriyle ilgili bütün işler bu dosyada; sayfa kodları localStorage'a doğrudan dokunmaz.
 // Fonksiyonlar async: ileride veritabanına geçilirse sadece bu dosya değişir.
+//
+// PLANA GORE İŞLER
+//   5. hafta  Veri katmanı (localStorage) ..................... bu dosyanın tamamı
+//   6. hafta  Akışın verisi (kombin, yorum, oy) ............... "--- Tarih ---" + ilk açılış kopyaları, getFits / getVotes
+//   6. hafta  Yorumlar: ekleme, listeleme, silme .............. "--- Yorumlar ---"
+//   7. hafta  Fotoğraf yükleyerek kombin ekleme ............... "--- Kombinler ---" → addFit
 
 // İlk açılış: localStorage'da kullanıcılar yoksa örnek veriyi (SEED) kopyala
 if (localStorage.getItem("users") === null) {
@@ -77,11 +83,22 @@ async function clearSession() {
 
 // --- Kombinler ---
 // 🎥6️⃣ Plan 6. hafta "akışın verilerden oluşturulması": feed.js kartları bu listeden çizer.
-// (Ekleme, düzenleme, silme fonksiyonları 7. haftada buraya eklenecek.)
+// 🎥7️⃣ Plan 7. hafta "kombin ekleme": addFit. (Düzenleme ve silme de 7. haftada buraya eklenecek.)
 
 // Bütün kombinleri döndürür
 async function getFits() {
   return JSON.parse(localStorage.getItem("fits"));
+}
+
+// 🎥7️⃣ Yeni kombini listenin sonuna ekler (feed.js'teki Paylaş formu çağırır).
+// id = "fit" + şu anki zaman (tekrar etmez); tarih = bugün; saat = şu an ("14:05").
+// photo: fotoğrafın yazıya (base64) çevrilmiş hali; img src'ye doğrudan konabiliyor.
+async function addFit(user, photo, caption) {
+  const fits = await getFits();
+  const now = new Date();
+  const time = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+  fits.push({ id: "fit" + Date.now(), user: user, date: getToday(), time: time, photo: photo, caption: caption });
+  localStorage.setItem("fits", JSON.stringify(fits));
 }
 
 // --- Oylar ---
@@ -125,6 +142,7 @@ async function deleteComment(commentId) {
 //   getSession()          şu an kim giriş yapmış (yoksa null)
 //   clearSession()        çıkış: currentUser'ı siler
 //   getFits()             bütün kombinleri verir
+//   addFit(user, photo, caption)    🎥7️⃣ yeni kombini (bugün, şu anki saatle) listenin sonuna ekler
 //   getVotes()            bütün oyları verir
 //   getComments()         bütün yorumları verir
 //   addComment(fitId, user, text)   yeni yorumu id vererek listenin sonuna ekler
@@ -141,5 +159,6 @@ async function deleteComment(commentId) {
 //   getDate / setDate / getMonth / getFullYear    tarihten gün / ay / yıl okur, günü ayarlar
 //   String(sayı)           sayıyı metne çevirir
 //   metin.padStart(2, "0") "5" yi "05" yapar
-//   Date.now()             şu anın milisaniye sayısı (yorum id'si için)
+//   Date.now()             şu anın milisaniye sayısı (yorum ve kombin id'si için)
+//   getHours / getMinutes  🎥7️⃣ şu anki saat ve dakika (yeni kombinin saati)
 // ----------------------------------------------------------------------
