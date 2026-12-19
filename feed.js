@@ -1,6 +1,7 @@
 // FitCheck - akış sayfası (feed.html)
 // 🎥6️⃣ Plan 6. hafta "akışın verilerden oluşturulması": bugünün kombin kartları elle yazılmıyor,
 // localStorage'daki veriden (storage.js) JS ile üretiliyor.
+// 🎥6️⃣ Plan 6. hafta "yorumlar": ekleme (boş yorum kontrolü), listeleme, kendi yorumunu silme, @kullanıcı ile yanıtlama.
 
 // Kartların konacağı yer: feed.html'deki <div id="fit-list">
 const fitList = document.getElementById("fit-list");
@@ -15,13 +16,14 @@ function escapeHTML(text) {
     .replaceAll('"', "&quot;");
 }
 
-// Bugünün kombinlerini kart olarak çizer
+// Bugünün kombinlerini kart olarak çizer (yorum eklenince/silinince tekrar çağrılır)
 async function showFeed() {
   // 1) Veriyi al (storage.js)
   const fits = await getFits();
   const users = await getUsers();
   const votes = await getVotes();
   const comments = await getComments();
+  const currentUser = await getSession();   // giriş yapmış kişi: yorumu kim yazıyor, Sil kimde görünecek
 
   // 2) Sadece tarihi bugün olan kombinler
   const todayFits = fits.filter(fit => fit.date === getToday());
@@ -40,17 +42,22 @@ async function showFeed() {
     const voteCount = votes.filter(v => v.fitId === fit.id).length;     // karttaki "N oy"
     const fitComments = comments.filter(c => c.fitId === fit.id);       // bu kombinin yorumları
 
-    // Yorum listesi (yoksa "Henüz yorum yok.")
+    // Yorum listesi (yoksa "Henüz yorum yok."). Sil butonu sadece kendi yorumunda.
     let commentsHTML = "";
     if (fitComments.length === 0) {
       commentsHTML = "<p>Henüz yorum yok.</p>";
     } else {
       commentsHTML = "<ul>";
       fitComments.forEach(function (comment) {
+        let deleteButton = "";
+        if (comment.user === currentUser) {
+          deleteButton = `<button type="button" class="delete-button" data-id="${comment.id}">Sil</button>`;
+        }
         commentsHTML += `
           <li>
             <b>${comment.user}:</b> ${escapeHTML(comment.text)}
-            <button type="button">Yanıtla</button>
+            <button type="button" class="reply-button" data-user="${comment.user}">Yanıtla</button>
+            ${deleteButton}
           </li>`;
       });
       commentsHTML += "</ul>";
@@ -83,12 +90,73 @@ async function showFeed() {
           <label for="comment-${fit.id}">Yorum yaz</label>
           <input type="text" id="comment-${fit.id}" name="comment" placeholder="Yorumun...">
           <button type="submit">Gönder</button>
+          <p class="comment-error"></p>
         </form>
       </section>
     `;
+
+    // --- Yorum işlevleri (bu kartın içindeki form ve butonlar) ---
+    const form = article.querySelector("form");
+    const input = article.querySelector("input");
+    const commentError = article.querySelector(".comment-error");
+
+    // Yorum ekleme: boşsa hata, değilse kaydet ve akışı yeniden çiz
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (text === "") {
+        commentError.textContent = "Yorum boş olamaz.";
+        return;
+      }
+      await addComment(fit.id, currentUser, text);
+      showFeed();
+    });
+
+    // Yanıtla: kutuya "@kullanici " yaz (yanıt = başında @ olan normal yorum)
+    article.querySelectorAll(".reply-button").forEach(function (button) {
+      button.addEventListener("click", function () {
+        input.value = "@" + button.dataset.user + " ";
+        input.focus();
+      });
+    });
+
+    // Sil: sadece kendi yorumlarında var; o yorumu sil ve akışı yeniden çiz
+    article.querySelectorAll(".delete-button").forEach(function (button) {
+      button.addEventListener("click", async function () {
+        await deleteComment(button.dataset.id);
+        showFeed();
+      });
+    });
 
     fitList.appendChild(article);   // kartı sayfaya ekle
   });
 }
 
 showFeed();
+
+
+// ----------------------------------------------------------------------
+// BİZİM YAZDIĞIMIZ FONKSİYONLAR
+//   escapeHTML(metin)     kullanıcı yazısındaki < > işaretlerini zararsız yapar
+//   showFeed()            bugünün kombinlerini kart olarak çizer, yorum butonlarını
+//                         çalıştırır; yorum eklenince/silinince tekrar çağrılır
+//
+// STORAGE.JS'TEN KULLANILANLAR
+//   getFits, getUsers, getVotes, getComments, getSession, getToday,
+//   addComment, deleteComment
+//
+// KULLANILAN HAZIR FONKSİYONLAR
+//   document.getElementById("fit-list")  kartların konacağı yeri bulur
+//   document.createElement("article")    yeni boş etiket üretir
+//   eleman.appendChild(x)                x'i sayfaya, elemanın içine takar
+//   article.querySelector(...)           sadece o kartın içinde bir etiket bulur
+//   article.querySelectorAll(...)        o kartın içinde o class'tan hepsini bulur
+//   addEventListener("submit" / "click") form gönderilince / butona tıklanınca çalıştırır
+//   e.preventDefault()                   form sayfayı yenilemesin
+//   liste.filter / find / forEach        bugünkü kombinleri, avatarı, her kartı ve yorumu işler
+//   metin.trim()                         boş yorum kontrolü
+//   metin.replaceAll(a, b)               escapeHTML'de işaretleri değiştirir
+//   input.focus()                        imleci yorum kutusuna götürür
+//   .innerHTML, .textContent, .dataset, .length (fonksiyon değil, özellik)
+//        içine HTML yaz / yazı yaz / data- bilgisini oku / kaç eleman var
+// ----------------------------------------------------------------------
