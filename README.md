@@ -25,10 +25,11 @@ Sunucu, veritabanı veya kurulum gerektirmez.
 
 ## Klasör yapısı
 - `style.css` — bütün sayfaların ortak stil dosyası
-- `seed.js` — başlangıç (örnek) verisi: 10 demo kullanıcı
+- `seed.js` — başlangıç (örnek) verisi: 10 demo kullanıcı, kombinler, yorumlar ve oylar
 - `storage.js` — veri katmanı: localStorage işlemleri ve oturum
 - `login.js` — giriş formu doğrulaması
 - `session.js` — giriş kontrolü ve çıkış (akış, profil, geçmiş sayfaları)
+- `feed.js — akış sayfası: bugünün kombin kartlarını verilerden oluşturur; yorum ekleme, silme ve yanıtlama
 - `images/sample-fits/` — örnek kombin fotoğrafları (kullanıcı N'in kombinleri: sampleN, sampleN1, sampleN2 …)
 - `images/sample-profilepic/` — profil fotoğrafları (pfp1 … pfp10)
 - `images/apple.png` — site ikonu (favicon)
@@ -41,20 +42,21 @@ sude, gece, zeynep, bahar, cevat, eylul, derin, ruya, oyku, peri
 - Şifreler yalnızca demo içindir, gerçek şifre değildir.
 - Veriler tarayıcıya özeldir; farklı tarayıcı veya cihazda veriler görünmez.
   Aynı tarayıcıda farklı kullanıcılarla giriş-çıkış yapılarak kullanılır.
-- Şu an sayfalardaki veriler örnek (elle yazılmış) verilerdir; ilerleyen haftalarda JavaScript ile
-  localStorage'daki verilerden oluşturulacaktır.
+- Örnek veriler (seed.js) site ilk açıldığında localStorage'a kopyalanır.
+Örnek veriye dönmek için tarayıcının geliştirici araçlarında Application → Local Storage → Clear yapılabilir.
+- Akış sayfası verilerden oluşturuluyor. Sıralama tablosu, profil ve geçmiş sayfalarındaki veriler şimdilik örnek (elle yazılmış) verilerdir; ilerleyen haftalarda verilerden oluşturulacaktır.
 
 ## Haftalık İlerleme
 
-### Hafta 1 (22–25 Ekim)
+### Hafta 1 
 - Yapılanlar: GitHub deposu ve klasör yapısı, örnek görseller, favicon, `index.html`, `feed.html` (kazananlar tablosu dahil)
 - Öğrenilenler: semantik HTML, form-label-input ilişkisi, tablo
 
-### Hafta 2 (26 Ekim–1 Kasım)
+### Hafta 2 
 - Yapılanlar: `profile.html`, fotoğrafların kullanıcılarla eşleştirilmesi, `.gitignore`, README
 - Öğrenilenler: textarea, article kartları, Git commit düzeni
 
-### Hafta 3 (2–8 Kasım)
+### Hafta 3 
 - Yapılanlar: `history.html` yazıldı (kullanıcı seçimi, tarihe göre gruplanmış geçmiş kombinler, "Günün kazananı" rozeti, sadece okunur yorumlar); böylece 4 sayfa tamamlandı. Harici `style.css` oluşturulup bütün sayfalara bağlandı: renk paleti (CSS değişkenleri), yazı tipleri, kutu modeli ile kart görünümü ve kartlar arası boşluk. Ortak menü Flexbox ile yatay hale getirildi.
 - Düzeltmeler: profil sayfasındaki yorum bölümü hatası ve Sil butonunun yeri düzeltildi, streak kaldırılıp yerine toplam paylaşılan kombin sayısı eklendi, footer'lar ortaklaştırıldı, kartlar arasındaki `<hr>` çizgileri kaldırıldı.
 Akıştaki "dünün kazananları" tablosu, oy verildiğinde anında değişsin diye "Bugünün sıralaması" oldu; tabloya kombin fotoğrafı sütunu eklendi. Günün kesin kazananı geçmiş sayfasında rozetle görünüyor.
@@ -65,6 +67,10 @@ Akıştaki "dünün kazananları" tablosu, oy verildiğinde anında değişsin d
 - Plandan sapma: giriş formu doğrulaması ve oturum açma/kapatma 5. haftaya kaydırıldı.
 - Öğrenilenler: Flexbox hizalama (`align-items`), class seçicisi, Grid (`grid-template-columns`, `fr`), tablo stili (`border-collapse`), medya sorguları, JavaScript nesne ve dizi, tarayıcı konsolu.
 
-### Hafta 5 (23–29 Kasım)
+### Hafta 5 
 - Yapılanlar: Giriş formu JavaScript ile doğrulanıyor (boş alan, hatalı kullanıcı adı veya şifre). Oturum açma ve kapatma eklendi; giriş yapmadan akış, profil ve geçmiş sayfalarına girilemiyor. Veri katmanı (`storage.js`) localStorage üzerinde kuruldu: örnek kullanıcılar ilk açılışta localStorage'a kopyalanıyor, giriş yapan kullanıcı burada tutuluyor.
 - Öğrenilenler: değişken, fonksiyon, if, `find`, DOM (`getElementById`, `textContent`), olaylar (`addEventListener`, `preventDefault`), localStorage, JSON, `async`/`await`.
+
+### Hafta 6 
+Not: Bu haftanın son günü, bölümden bir hocamızın danışmanlığında hazırladığımız makalenin bir yarışmaya son başvuru tarihine denk geldi. O hafta işleri yetiştiremediğim için 6. haftanın işleri sonraki günlerde yapıldı ve 19 Aralık'ta GitHub'a gönderildi; videosu da geç yüklendi.
+Yapılanlar: Akış sayfasındaki kombin kartları artık elle yazılmıyor; bugünün kombinleri localStorage'daki verilerden JavaScript ile oluşturuluyor (feed.js). Örnek veriye (seed.js) kullanıcıların kombinleri, yorumları ve oyları eklendi; site ilk açıldığında bunlar da localStorage'a kopyalanıyor ve "kaç gün önce" bilgisi gerçek tarihe çevriliyor. Yorumlar: yorum ekleme (boş yorum JavaScript ile engelleniyor), listeleme, kendi yorumunu silme ve "Yanıtla" ile @kullanıcı yanıtlama.
