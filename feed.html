@@ -105,141 +105,8 @@
     <section>
       <h2>Bugünün kombinleri</h2>
 
-      <!-- ---------- KOMBİN KARTI 1 ---------- -->
-      <article>
-        <!--
-          article: kendi başına anlamlı, tek bir içerik parçası (blog yazısı, gönderi gibi).
-          Her kombin bir "gönderi" olduğu için article kullanıyoruz.
-          İleride bu kartı JS bir şablon gibi tekrar tekrar üretecek.
-        -->
-
-        <header>
-          <img src="images/sample-profilepic/pfp1.jpeg" alt="sude profil fotoğrafı" width="40" height="40">
-          <div>
-            <a href="profile.html">sude</a>
-            <!--  bu link profile.html?user=sude olacak-->
-            <small>bugün 09:41</small>
-          </div>
-        </header>
-
-        <img src="images/sample-fits/sample1.jpg" alt="sude'nin kombini" width="300">
-
-
-        <p>Odak kolyelerde</p>
-
-        <!-- oylama mekaniği (8. hafta, JS) -->
-        <p>
-          <button type="button">Günün en iyisi seç</button>
-          <!-- formu gonermiyor.. js ile olacak -->
-          
-          <span>3 oy</span>
-          <!--  -->
-        </p>
-
-        <!-- Yorumlar -->
-        <section>
-          <h3>Yorumlar</h3>
-          <ul>
-            <li>
-              <b>cevat:</b> fena
-              <button type="button">Yanıtla</button>
-            </li>
-            <li>
-              <b>zeynep:</b> cok iyi layerlamıssın
-              <button type="button">Yanıtla</button>
-            </li>
-            <li>
-              <b>sude:</b> @zeynep saol yavrum
-              <!--
-                ynaıtlaya basınca ne olacak(7. hafta, JS).
-              -->
-              <button type="button">Yanıtla</button>
-            </li>
-          </ul>
-
-          <!-- Yorum yazma formu -->
-          <form>
-            <label for="comment-1">Yorum yaz</label>
-            <input type="text" id="comment-1" name="comment" placeholder="Yorumun...">
-
-            <button type="submit">Gönder</button>
-          </form>
-        </section>
-      </article>
-
-
-      <!-- ---------- KOMBİN KARTI 2 ---------- -->
-      <!-- Kart 1 ile aynı yapı. Bu tekrar, ileride neden JS ile üreteceğimizi gösteriyor. -->
-      <article>
-        <header>
-          <img src="images/sample-profilepic/pfp5.jpeg" alt="cevat profil fotoğrafı" width="40" height="40">
-          <div>
-            <a href="profile.html">cevat</a>
-            <small>bugün 11:15</small>
-          </div>
-        </header>
-
-        <img src="images/sample-fits/sample5.jpg" alt="cevat'ın kombini" width="300">
-
-        <p>Okul kombini</p>
-
-        <p>
-          <button type="button">Günün en iyisi seç</button>
-          <span>1 oy</span>
-        </p>
-        
-
-        <section>
-          <h3>Yorumlar</h3>
-          <ul>
-            <li>
-              <b>sude:</b> waow
-              <button type="button">Yanıtla</button>
-            </li>
-          </ul>
-
-          <form>
-            <label for="comment-2">Yorum yaz</label>
-            <input type="text" id="comment-2" name="comment" placeholder="Yorumun...">
-            <button type="submit">Gönder</button>
-          </form>
-        </section>
-      </article>
-
-      <!-- ---------- KOMBİN KARTI 3 ---------- -->
-      <article>
-        <header>
-          <img src="images/sample-profilepic/pfp1.jpeg" alt="sude profil fotoğrafı" width="40" height="40">
-          <div>
-            <a href="profile.html">sude</a>
-            <small>bugün 18:20</small>
-          </div>
-        </header>
-
-        <img src="images/sample-fits/sample11.jpg" alt="sude'nin aksam kombini" width="300">
-
-        <p>Akşam için değiştirdim</p>
-
-        <p>
-          <button type="button">Günün en iyisi seç</button>
-          <span>1 oy</span>
-        </p>
-
-        <section>
-          <h3>Yorumlar</h3>
-          <p>Henüz yorum yok.</p>
-          <!-- js ile ayarlancak yorum yoksa bu mesaj-->
-
-          <form>
-            <!-- form: içindekiler "gönderilecek bir bilgi grubu". action yok, çünkü şimdilik bir yere gitmiyor. -->
-            <label for="comment-3">Yorum yaz</label>
-            <input type="text" id="comment-3" name="comment" placeholder="Yorumun...">
-            <!--input type="text": tek satırlık yazı kutusu.
-              id="comment-3": id sayfada BENZERSİZ olmalı-->
-            <button type="submit">Gönder</button>
-          </form>
-        </section>
-      </article>
+      <div id="fit-list"></div>
+      <!-- 🎥6️⃣ Elle yazılmış 3 kart kaldırıldı. Kartlar artık feed.js ile veriden üretilip bu div'in içine konuyor. -->
 
     </section>
 
@@ -253,5 +120,6 @@
   <script src="storage.js"></script>
   <script src="session.js"></script>
   <!-- 🎥5️⃣ sıra önemli: seed (veri) → storage (veri işleri) → session (giriş yapılmadıysa index'e gönderir, Çıkış oturumu kapatır) -->
+  <script src="feed.js"></script> <!-- 🎥6️⃣ akış kartlarını üretir; storage.js'teki fonksiyonları kullandığı için en sonda -->
 </body>
 </html>
