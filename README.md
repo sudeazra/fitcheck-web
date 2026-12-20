@@ -79,3 +79,7 @@ Akıştaki "dünün kazananları" tablosu, oy verildiğinde anında değişsin d
 ### Hafta 7
 - Not: 6. haftadaki gecikme nedeniyle bu haftanın işleri de geç yapıldı
 - Yapılanlar: Akıştaki "Bugünün kombinini paylaş" formu çalışır hale geldi: fotoğraf seçilince türü (sadece resim) ve boyutu (en fazla 500 KB) JavaScript ile kontrol ediliyor, uygunsa fotoğraf önizleniyor; Paylaş'a basınca fotoğraf metne (base64) çevrilip localStorage'a kaydediliyor ve kombin akışa ekleniyor. Kullanıcı kendi kombininin açıklamasını düzenleyebiliyor ve kombinini silebiliyor (silinen kombinin yorumları ve oyları da siliniyor). Paylaşma formunun görünümü yenilendi. Kombin kartlarındaki kullanıcı adları o kişinin profil adresine bağlandı.
+
+### Hafta 8
+- Yapılanlar: Oylama: akıştaki "Günün en iyisi seç" butonu çalışır hale geldi. Her kullanıcı günde bir oy verebiliyor; başka bir kombine oy verince oyu oraya taşınıyor, "✓ Oyun burada" butonuna basınca oyu geri alınıyor. Kullanıcı kendi kombinine oy veremiyor (kendi kartında oy butonu çıkmıyor). Günün sıralaması oylardan hesaplanıyor (beraberlikte aynı sıra) ve akıştaki "Bugünün sıralaması" tablosu artık bu hesaptan oluşturuluyor: tabloda oy almış kombinler görünüyor ve oy verilince tablo anında güncelleniyor. Örnek verideki bazı açıklama ve yorumlar güncellendi.
+- Plandan sapma: profil sayfasının verilerden olusuturlması 9. haftaya ertelendi.
