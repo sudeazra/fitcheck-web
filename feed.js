@@ -12,6 +12,9 @@
 //             düzenleme ve silme .................... "--- Kendi kombinini düzenleme / silme"
 //   8. hafta  Oylama (günde bir oy, kendi
 //             kombinine oy verilemez) ............... "Oy kısmı" (voteHTML) + "--- Oy verme / geri alma"
+//   8. hafta  Günün sıralaması, sıralama tablosunun
+//             verilerden oluşturulması .............. "--- Bugünün sıralaması tablosu" (showRanking)
+//                                                      (sıralama hesabı: storage.js getRanking)
 
 // Kartların konacağı yer: feed.html'deki <div id="fit-list">
 const fitList = document.getElementById("fit-list");
@@ -26,8 +29,42 @@ function escapeHTML(text) {
     .replaceAll('"', "&quot;");
 }
 
+// --- Bugünün sıralaması tablosu ---
+// 🎥8️⃣ Plan 8. hafta "sıralama tablosunun verilerden oluşturulması".
+// getRanking'den bugünün sıralamasını alır, sadece oy almış kombinleri tabloya satır olarak yazar.
+// 1. sıradaki satır(lar)a class="birinci" verilir (9. haftada CSS ile sarı olacak).
+// showFeed her çalıştığında bunu da çağırır: oy verince tablo da anında değişir.
+const rankingBody = document.getElementById("ranking-body");
+
+async function showRanking() {
+  const ranking = await getRanking(getToday());
+  const voted = ranking.filter(row => row.voteCount > 0);   // 0 oyluları tabloya koyma
+
+  rankingBody.innerHTML = "";   // eski satırları sil
+  if (voted.length === 0) {
+    rankingBody.innerHTML = `<tr><td colspan="4">Bugün henüz oy verilmedi.</td></tr>`;
+    return;
+  }
+
+  voted.forEach(function (row) {
+    const tr = document.createElement("tr");
+    if (row.rank === 1) {
+      tr.className = "birinci";
+    }
+    tr.innerHTML = `
+      <td>${row.rank}</td>
+      <td><img src="${row.fit.photo}" alt="${row.fit.user} kombini" width="50"></td>
+      <td>${row.fit.user}</td>
+      <td>${row.voteCount}</td>
+    `;
+    rankingBody.appendChild(tr);
+  });
+}
+
 // Bugünün kombinlerini kart olarak çizer (yorum eklenince/silinince tekrar çağrılır)
 async function showFeed() {
+  showRanking();   // 🎥8️⃣ sıralama tablosunu da yeniden çiz
+
   // 1) Veriyi al (storage.js)
   const fits = await getFits();
   const users = await getUsers();
@@ -272,6 +309,7 @@ fitForm.addEventListener("submit", async function (e) {
 // ----------------------------------------------------------------------
 // BİZİM YAZDIĞIMIZ FONKSİYONLAR
 //   escapeHTML(metin)     kullanıcı yazısındaki < > işaretlerini zararsız yapar
+//   showRanking()         🎥8️⃣ bugünün sıralama tablosunu (sadece oy alanlar) çizer; showFeed çağırır
 //   showFeed()            bugünün kombinlerini kart olarak çizer, yorum ve oy butonlarını
 //                         çalıştırır; yorum/kombin/oy eklenince, düzenlenince, silinince tekrar çağrılır
 //   (isimsiz) change      🎥7️⃣ fotoğraf seçilince tür + boyut kontrolü ve önizleme
@@ -279,7 +317,7 @@ fitForm.addEventListener("submit", async function (e) {
 //
 // STORAGE.JS'TEN KULLANILANLAR
 //   getFits, getUsers, getVotes, getComments, getSession, getToday,
-//   addComment, deleteComment, addFit, updateFit, deleteFit (🎥7️⃣), addVote, removeVote (🎥8️⃣)
+//   addComment, deleteComment, addFit, updateFit, deleteFit (🎥7️⃣), addVote, removeVote, getRanking (🎥8️⃣)
 //
 // KULLANILAN HAZIR FONKSİYONLAR
 //   document.getElementById("fit-list")  kartların konacağı yeri bulur
@@ -302,6 +340,7 @@ fitForm.addEventListener("submit", async function (e) {
 //   🎥7️⃣ form.reset()                    formdaki kutuları boşaltır
 //   🎥7️⃣ prompt("soru", "eski yazı")      küçük pencerede yazı sorar; Tamam → yazılan, İptal → null
 //   🎥7️⃣ confirm("soru")                  Tamam / İptal penceresi; Tamam → true, İptal → false
+//   🎥8️⃣ tr.className = "birinci"        etikete class verir (class="birinci" yazmakla aynı)
 //   .innerHTML, .textContent, .dataset, .length (fonksiyon değil, özellik)
 //        içine HTML yaz / yazı yaz / data- bilgisini oku / kaç eleman var
 

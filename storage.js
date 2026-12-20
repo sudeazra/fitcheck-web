@@ -9,6 +9,7 @@
 //   7. hafta  Fotoğraf yükleyerek kombin ekleme ............... "--- Kombinler ---" → addFit
 //   7. hafta  Kendi kombininin açıklamasını düzenleme, silme .. "--- Kombinler ---" → updateFit, deleteFit
 //   8. hafta  Oylama (günde bir oy) ........................... "--- Oylar ---" → addVote, removeVote
+//   8. hafta  Günün sıralaması (beraberlikler dahil) .......... "--- Günün sıralaması ---" → getRanking
 
 // İlk açılış: localStorage'da kullanıcılar yoksa örnek veriyi (SEED) kopyala
 if (localStorage.getItem("users") === null) {
@@ -154,6 +155,41 @@ async function removeVote(voter) {
   localStorage.setItem("votes", JSON.stringify(remaining));
 }
 
+// --- Günün sıralaması ---
+// 🎥8️⃣ Plan 8. hafta "günün sıralaması (beraberlikler dahil)".
+// Verilen günün kombinlerini oy sayısına göre çoktan aza sıralar ve sıra numarası verir.
+// Beraberlikte aynı sıra: oylar 3, 3, 1 ise sıralar 1, 1, 2.
+// Kazanan hiçbir yere kaydedilmez, her seferinde buradan hesaplanır.
+// Kullananlar: akıştaki sıralama tablosu (feed.js), profildeki kazanma sayısı (profile.js, 8. hafta).
+async function getRanking(date) {
+  const fits = await getFits();
+  const votes = await getVotes();
+  const dayFits = fits.filter(f => f.date === date);   // sadece o günün kombinleri
+
+  // Her kombin için bir satır: kombin + oy sayısı (sıra numarası aşağıda konacak)
+  const ranking = [];
+  dayFits.forEach(function (fit) {
+    const voteCount = votes.filter(v => v.fitId === fit.id).length;
+    ranking.push({ fit: fit, voteCount: voteCount, rank: 0 });
+  });
+
+  // Çok oydan aza sırala
+  ranking.sort((a, b) => b.voteCount - a.voteCount);
+
+  // Sıra numarası: oy sayısı bir öncekinden farklıysa sıra 1 artar, aynıysa aynı kalır
+  let rank = 0;
+  let previousCount = -1;
+  ranking.forEach(function (row) {
+    if (row.voteCount !== previousCount) {
+      rank = rank + 1;
+      previousCount = row.voteCount;
+    }
+    row.rank = rank;
+  });
+
+  return ranking;
+}
+
 // --- Yorumlar ---
 // 🎥6️⃣ Plan 6. hafta "yorumlar: ekleme, listeleme, kendi yorumunu silme".
 
@@ -193,6 +229,7 @@ async function deleteComment(commentId) {
 //   getVotes()            bütün oyları verir
 //   addVote(voter, fitId)           🎥8️⃣ kişinin bugünkü eski oyunu silip bu kombine yeni oy ekler
 //   removeVote(voter)               🎥8️⃣ kişinin bugünkü oyunu siler (oyu geri alma)
+//   getRanking(tarih)               🎥8️⃣ o günün kombinlerini oya göre sıralar, sıra numarası verir (beraberlikte aynı)
 //   getComments()         bütün yorumları verir
 //   addComment(fitId, user, text)   yeni yorumu id vererek listenin sonuna ekler
 //   deleteComment(id)     o id'li yorumu siler
@@ -210,4 +247,5 @@ async function deleteComment(commentId) {
 //   metin.padStart(2, "0") "5" yi "05" yapar
 //   Date.now()             şu anın milisaniye sayısı (yorum ve kombin id'si için)
 //   getHours / getMinutes  🎥7️⃣ şu anki saat ve dakika (yeni kombinin saati)
+//   liste.sort((a, b) => b.x - a.x)   🎥8️⃣ listeyi yerinde sıralar; b - a → büyükten küçüğe
 // ----------------------------------------------------------------------

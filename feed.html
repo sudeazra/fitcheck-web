@@ -72,9 +72,8 @@
       <section>
         <h2>Bugünün sıralaması</h2>
 
-        <!--
-            sahte veri, 8.haftada değişecek
-        -->
+        <!-- 🎥8️⃣ Plan 8. hafta "sıralama tablosunun verilerden oluşturulması": satırlar artık elle yazılmıyor,
+             feed.js (showRanking) oylardan hesaplayıp tbody'ye ekliyor. Sadece oy almış kombinler görünür. -->
 
         <table>
           <thead>
@@ -87,27 +86,8 @@
             </tr>
           </thead>
   
-          <tbody>
-            <!-- ilerde js satırları buraya veri yazcak-->
-            <tr>
-              <td>1</td>
-              <td><img src="images/sample-fits/sample1.jpg" alt="sude'nin kombini" width="50"></td>
-              <td>sude</td>
-              <td>3</td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td><img src="images/sample-fits/sample5.jpg" alt="cevat'ın kombini" width="50"></td>
-              <td>cevat</td>
-              <td>1</td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td><img src="images/sample-fits/sample11.jpg" alt="sude'nin akşam kombini" width="50"></td>
-              <td>sude</td>
-              <td>1</td>
-            </tr>
-            <!-- beraberlik ornegi bu -->
+          <tbody id="ranking-body">
+            <!-- 🎥8️⃣ Elle yazılmış 3 satır kaldırıldı; boş. feed.js satırları buraya ekliyor (1. sıra class="birinci"). -->
           </tbody>
         </table>
       </section>
