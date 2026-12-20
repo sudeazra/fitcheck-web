@@ -10,6 +10,8 @@
 //             (tür ve boyut doğrulamalı) ............ "--- Kombin paylaşma"
 //   7. hafta  Kendi kombininin açıklamasını
 //             düzenleme ve silme .................... "--- Kendi kombinini düzenleme / silme"
+//   8. hafta  Oylama (günde bir oy, kendi
+//             kombinine oy verilemez) ............... "Oy kısmı" (voteHTML) + "--- Oy verme / geri alma"
 
 // Kartların konacağı yer: feed.html'deki <div id="fit-list">
 const fitList = document.getElementById("fit-list");
@@ -35,6 +37,9 @@ async function showFeed() {
 
   // 2) Sadece tarihi bugün olan kombinler
   const todayFits = fits.filter(fit => fit.date === getToday());
+
+  // 🎥8️⃣ Benim bugünkü oyum (bugün oy vermediysem undefined): hangi kartta "Oyun burada" yazacağını bulmak için
+  const myVote = votes.find(v => v.voter === currentUser && v.date === getToday());
 
   // 3) Önce listeyi boşalt (sayfa yeniden çizilince kartlar iki kere görünmesin)
   fitList.innerHTML = "";
@@ -81,6 +86,17 @@ async function showFeed() {
         </p>`;
     }
     
+    // 🎥8️⃣ Oy kısmı: kendi kombinimde buton yok (kendine oy verilemez).
+    // Bugün bu kombine oy verdiysem "✓ Oyun burada" (basınca oy geri alınır); değilse "Günün en iyisi seç".
+    let voteHTML = "";
+    if (fit.user !== currentUser) {
+      if (myVote && myVote.fitId === fit.id) {
+        voteHTML = `<button type="button" class="unvote-button">✓ Oyun burada</button>`;
+      } else {
+        voteHTML = `<button type="button" class="vote-button">Günün en iyisi seç</button>`;
+      }
+    }
+
     // Kart: feed.html'deki elle yazılmış kartın aynısı, değişen yerlere veri konuyor
     const article = document.createElement("article");
     article.innerHTML = `
@@ -98,7 +114,7 @@ async function showFeed() {
       ${ownerButtons}
 
       <p>
-        <button type="button">Günün en iyisi seç</button>
+        ${voteHTML}
         <span>${voteCount} oy</span>
       </p>
 
@@ -165,6 +181,26 @@ async function showFeed() {
       deleteFitButton.addEventListener("click", async function () {
         if (!confirm("Bu kombin silinsin mi? Yorumları ve oyları da silinecek.")) return;
         await deleteFit(fit.id);
+        showFeed();
+      });
+    }
+
+    // --- Oy verme / geri alma ---
+    // 🎥8️⃣ Plan 8. hafta "oylama (günde bir oy, kendi kombinine oy verilemez)".
+    // Butonlar sadece başkasının kartında var; kartta hangisi yoksa o değişken boş (null) olur.
+    // "Günün en iyisi seç": addVote bugünkü eski oyumu silip bu kombine yeni oy yazar.
+    // "✓ Oyun burada": removeVote bugünkü oyumu siler. İkisinden sonra akış yeniden çizilir.
+    const voteButton = article.querySelector(".vote-button");
+    if (voteButton) {
+      voteButton.addEventListener("click", async function () {
+        await addVote(currentUser, fit.id);
+        showFeed();
+      });
+    }
+    const unvoteButton = article.querySelector(".unvote-button");
+    if (unvoteButton) {
+      unvoteButton.addEventListener("click", async function () {
+        await removeVote(currentUser);
         showFeed();
       });
     }
@@ -236,14 +272,14 @@ fitForm.addEventListener("submit", async function (e) {
 // ----------------------------------------------------------------------
 // BİZİM YAZDIĞIMIZ FONKSİYONLAR
 //   escapeHTML(metin)     kullanıcı yazısındaki < > işaretlerini zararsız yapar
-//   showFeed()            bugünün kombinlerini kart olarak çizer, yorum butonlarını
-//                         çalıştırır; yorum/kombin eklenince, düzenlenince, silinince tekrar çağrılır
+//   showFeed()            bugünün kombinlerini kart olarak çizer, yorum ve oy butonlarını
+//                         çalıştırır; yorum/kombin/oy eklenince, düzenlenince, silinince tekrar çağrılır
 //   (isimsiz) change      🎥7️⃣ fotoğraf seçilince tür + boyut kontrolü ve önizleme
 //   (isimsiz) submit      🎥7️⃣ Paylaş: fotoğraf seçildi mi, addFit, akışı yeniden çiz
 //
 // STORAGE.JS'TEN KULLANILANLAR
 //   getFits, getUsers, getVotes, getComments, getSession, getToday,
-//   addComment, deleteComment, addFit, updateFit, deleteFit (🎥7️⃣)
+//   addComment, deleteComment, addFit, updateFit, deleteFit (🎥7️⃣), addVote, removeVote (🎥8️⃣)
 //
 // KULLANILAN HAZIR FONKSİYONLAR
 //   document.getElementById("fit-list")  kartların konacağı yeri bulur

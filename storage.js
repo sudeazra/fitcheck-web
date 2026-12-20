@@ -8,6 +8,7 @@
 //   6. hafta  Yorumlar: ekleme, listeleme, silme .............. "--- Yorumlar ---"
 //   7. hafta  Fotoğraf yükleyerek kombin ekleme ............... "--- Kombinler ---" → addFit
 //   7. hafta  Kendi kombininin açıklamasını düzenleme, silme .. "--- Kombinler ---" → updateFit, deleteFit
+//   8. hafta  Oylama (günde bir oy) ........................... "--- Oylar ---" → addVote, removeVote
 
 // İlk açılış: localStorage'da kullanıcılar yoksa örnek veriyi (SEED) kopyala
 if (localStorage.getItem("users") === null) {
@@ -125,11 +126,32 @@ async function deleteFit(fitId) {
 }
 
 // --- Oylar ---
-// 🎥6️⃣ Şimdilik sadece okuma: karttaki "N oy" = o kombine ait oy kayıtlarının sayısı. Oy verme 8. haftada.
+// 🎥6️⃣ Karttaki "N oy" = o kombine ait oy kayıtlarının sayısı (getVotes).
+// 🎥8️⃣ Plan 8. hafta "oylama (günde bir oy)": oy verme (addVote), oyu geri alma (removeVote).
 
 // Bütün oyları döndürür
 async function getVotes() {
   return JSON.parse(localStorage.getItem("votes"));
+}
+
+// 🎥8️⃣ Oy verir (feed.js'teki "Günün en iyisi seç" butonu çağırır).
+// Önce bu kişinin bugünkü oyu (varsa) silinir, sonra bu kombine yeni oy eklenir.
+// Böylece herkesin bir günde en fazla 1 oyu olur; başka karta basınca oy oraya taşınır.
+async function addVote(voter, fitId) {
+  const votes = await getVotes();
+  const today = getToday();
+  const remaining = votes.filter(v => !(v.voter === voter && v.date === today));
+  remaining.push({ voter: voter, fitId: fitId, date: today });
+  localStorage.setItem("votes", JSON.stringify(remaining));
+}
+
+// 🎥8️⃣ Oyu geri alır (feed.js'teki "✓ Oyun burada" butonu çağırır): kişinin bugünkü oyu silinir.
+// addVote'un ilk yarısıyla aynı; sadece yeni oy eklenmiyor.
+async function removeVote(voter) {
+  const votes = await getVotes();
+  const today = getToday();
+  const remaining = votes.filter(v => !(v.voter === voter && v.date === today));
+  localStorage.setItem("votes", JSON.stringify(remaining));
 }
 
 // --- Yorumlar ---
@@ -169,6 +191,8 @@ async function deleteComment(commentId) {
 //   updateFit(fitId, caption)       🎥7️⃣ o kombinin açıklamasını değiştirir
 //   deleteFit(fitId)                🎥7️⃣ kombini, yorumlarını ve oylarını siler
 //   getVotes()            bütün oyları verir
+//   addVote(voter, fitId)           🎥8️⃣ kişinin bugünkü eski oyunu silip bu kombine yeni oy ekler
+//   removeVote(voter)               🎥8️⃣ kişinin bugünkü oyunu siler (oyu geri alma)
 //   getComments()         bütün yorumları verir
 //   addComment(fitId, user, text)   yeni yorumu id vererek listenin sonuna ekler
 //   deleteComment(id)     o id'li yorumu siler
