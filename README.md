@@ -20,19 +20,23 @@ Sunucu, veritabanı veya kurulum gerektirmez.
 |---|---|
 | `index.html` | Giriş formu, uygulama tanıtımı |
 | `feed.html` | Kombin paylaşma formu, bugünün sıralaması tablosu, bugünün kombinleri (oy, yorum) |
-| `profile.html` | Profil bilgileri, istatistikler, profil düzenleme, kullanıcının bugünkü kombinleri |
+| `profile.html` | Profil bilgileri, istatistikler (paylaşım ve kazanma sayısı), kullanıcının bugünkü kombinleri |
 | `history.html` | Kullanıcı seçimi, tarihe göre geçmiş kombinler, yorumlar, günün kazananı rozeti |
 
 ## Klasör yapısı
 - `style.css` — bütün sayfaların ortak stil dosyası
 - `seed.js` — başlangıç (örnek) verisi: 10 demo kullanıcı, kombinler, yorumlar ve oylar
-- `storage.js` — veri katmanı: localStorage işlemleri ve oturum
+- `storage.js` — veri katmanı: localStorage işlemleri, oturum ve günün sıralamasının hesaplanması
 - `login.js` — giriş formu doğrulaması
 - `session.js` — giriş kontrolü ve çıkış (akış, profil, geçmiş sayfaları)
-- `feed.js` — akış sayfası: bugünün kombin kartlarını verilerden oluşturur; yorumlar (ekleme, silme, yanıtlama); kombin paylaşma (fotoğraf kontrolü ve önizleme); kendi kombinini düzenleme ve silme
+- `feed.js` — akış sayfası: bugünün kombin kartlarını verilerden oluşturur; yorumlar (ekleme, silme, yanıtlama); kombin paylaşma (fotoğraf kontrolü ve önizleme); kendi kombinini düzenleme ve silme; oy verme ve bugünün sıralaması tablosu
+- `profile.js` — profil sayfası: profil bilgileri, paylaşım ve kazanma sayısı, bugünkü kombinler
+- `history.js` — geçmiş sayfası: seçilen kullanıcının eski kombinleri (tarihe göre) ve günün kazananı rozeti
 - `images/sample-fits/` — örnek kombin fotoğrafları (kullanıcı N'in kombinleri: sampleN, sampleN1, sampleN2 …)
 - `images/sample-profilepic/` — profil fotoğrafları (pfp1 … pfp10)
 - `images/apple.png` — site ikonu (favicon)
+- `images/logo.png` — sayfaların başlığındaki logo
+- `images/stickers/` — geniş ekranda sayfanın iki yanında görünen süsler
 
 ## Demo kullanıcıları
 sude, gece, zeynep, bahar, cevat, eylul, derin, ruya, oyku, peri
@@ -44,7 +48,7 @@ sude, gece, zeynep, bahar, cevat, eylul, derin, ruya, oyku, peri
   Aynı tarayıcıda farklı kullanıcılarla giriş-çıkış yapılarak kullanılır.
 - Örnek veriler (seed.js) site ilk açıldığında localStorage'a kopyalanır.
 Örnek veriye dönmek için tarayıcının geliştirici araçlarında Application → Local Storage → Clear yapılabilir.
-- Akış sayfası verilerden oluşturuluyor. Sıralama tablosu, profil ve geçmiş sayfalarındaki veriler şimdilik örnek (elle yazılmış) verilerdir; ilerleyen haftalarda verilerden oluşturulacaktır.
+- Akış, sıralama tablosu, profil ve geçmiş sayfalarının hepsi localStorage'daki verilerden JavaScript ile oluşturulur.
 - Yüklenen fotoğraflar localStorage'da metne dönüştürülerek saklanır. Fotoğraf en fazla 500 KB olabilir; tarayıcının alanı sınırlı olduğu için birkaç fotoğraftan sonra yer dolabilir (Clear ile sıfırlanır).
 
 ## Haftalık İlerleme
@@ -82,4 +86,8 @@ Akıştaki "dünün kazananları" tablosu, oy verildiğinde anında değişsin d
 
 ### Hafta 8
 - Yapılanlar: Oylama: akıştaki "Günün en iyisi seç" butonu çalışır hale geldi. Her kullanıcı günde bir oy verebiliyor; başka bir kombine oy verince oyu oraya taşınıyor, "✓ Oyun burada" butonuna basınca oyu geri alınıyor. Kullanıcı kendi kombinine oy veremiyor (kendi kartında oy butonu çıkmıyor). Günün sıralaması oylardan hesaplanıyor (beraberlikte aynı sıra) ve akıştaki "Bugünün sıralaması" tablosu artık bu hesaptan oluşturuluyor: tabloda oy almış kombinler görünüyor ve oy verilince tablo anında güncelleniyor. Örnek verideki bazı açıklama ve yorumlar güncellendi.
-- Plandan sapma: profil sayfasının verilerden olusuturlması 9. haftaya ertelendi.
+- Plandan sapma: profil sayfasının verilerden oluşturulması 9. haftaya ertelendi.
+
+### Hafta 9
+- Yapılanlar: Profil sayfası verilerden oluşturuluyor (`profile.js`): profil bilgileri, toplam paylaşım sayısı, kazanma sayısı ve bugünkü kombinler; akıştaki bir isme tıklayınca o kişinin profili açılıyor. Geçmiş sayfası verilerden oluşturuluyor (`history.js`): seçilen kullanıcının eski kombinleri tarihe göre gruplanıyor, o günün birincisi olan kombinde "Günün kazananı" rozeti çıkıyor. Akıştaki kombinler saate göre sıralanıyor. 1. gösterimdeki geri bildirim üzerine sayfaların görünümü geliştirildi: logo, kareli arka plan, başlık kutuları, kombin kartlarında bantlar, daha büyük fotoğraflar, yeni tablo stili (1. sıra sarı) ve geniş ekranda kenar süsleri. Genel test ve telefon görünümü kontrolü yapıldı, README güncellendi.
+- Öğrenilenler: `URLSearchParams`, `includes`, `for...of`, tarihi yazıya çevirme (`toLocaleDateString`), `sort`; CSS'te `:not()`, `nth-child`, `:focus`, `border-spacing`, birden fazla arka plan resmi.
