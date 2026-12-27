@@ -25,13 +25,14 @@
         <li><a href="profile.html">Profilim</a></li>
         <li><a href="history.html">Geçmiş</a></li>
         <li><a href="index.html" id="logout-link">Çıkış</a></li> <!-- 🎥5️⃣ id: session.js bu linki bulup tıklanınca oturumu kapatır -->
-
-        <!-- çıkış şimdilik sadece girişe dönme -->
       </ul>
     </nav>
   </header>
 
   <main> <!-- asıl içerik -->
+    <!-- 🎥9️⃣ Plan 8. hafta "profil sayfasının verilerden oluşturulması" (9. haftada yapıldı): sude'ye ait elle yazılmış bilgiler ve kartlar kaldırıldı;
+         boş yerleri profile.js veriden dolduruyor. Adreste ?user=gece varsa gece'nin, yoksa giriş yapan kişinin profili.
+         "Profili düzenle" bölümü kaldırıldı (profil düzenleme kapsamdan çıktı). -->
 
     <!--  1. BÖLÜM: PROFİL BİLGİLERİ  -->
     <section class="kart"> <!-- Burası "profil bilgileri" bölümü. -->
@@ -40,12 +41,13 @@
       <!-- h2: bölüm başlığı. h1 sayfanın başlığı, h2 bölümlerin başlığı. -->
 
       <div class="profil-kart">
-        <img src="images/sample-profilepic/pfp1.jpeg" alt="sude profil fotoğrafı" width="120" height="120">
+        <img id="profile-avatar" alt="Profil fotoğrafı" width="120" height="120">
+        <!-- 🎥9️⃣ src yok: profile.js kişinin fotoğrafını koyuyor -->
         <div>
-          <h3>sude</h3>
+          <h3 id="profile-name"></h3>
           <!-- h3: alt başlık. Kullanıcı adı burada. -->
 
-          <p>Maximalist</p>
+          <p id="profile-bio"></p>
           <!-- bio -->
         </div>
       </div>
@@ -57,122 +59,21 @@
       <h2>İstatistikler</h2>
 
       <ul> <!-- sırasız liste -->
-        <li>🔥Toplam paylaşılan kombin: <strong>N</strong></li> <!--strong: önemli metin(kalın)        -->
-        <li>🏆 Günün kazananı olma sayısı: <strong>1</strong></li>
+        <li>🔥Toplam paylaşılan kombin: <strong id="fit-count"></strong></li> <!--strong: önemli metin(kalın)        -->
+        <li>🏆 Günün kazananı olma sayısı: <strong id="win-count"></strong></li>
         <!-- kac kez kazanmıs gecmiş data -->
+        <!-- 🎥9️⃣ iki sayıyı da profile.js hesaplayıp yazıyor (kazanma: sadece bitmiş günler) -->
       </ul>
     </section>
 
 
-    <!-- 3. BÖLÜM: PROFİLİ DÜZENLE  -->
-    <section class="kart">
-      <h2>Profili düzenle</h2>
-      <!-- Bu bölüm sadece kendi profiline bakarken görünecek. js ile ayarlanacak -->
-
-      <form>
-        <!--
-          form: kullanıcıdan bilgi alan alan.
-          action yok: form bir yere gitmiyor.js ile ayarlanacak .
-        -->
-
-        <div class="form-group">
-          <label for="new-avatar">Yeni profil fotoğrafı</label> <br>
-          <input type="file" id="new-avatar" name="new-avatar" accept="image/*">
-          <!--  label: kutunun açıklama yazısı.for ve id eslesmeli. -->
-        </div>
-
-        <div class="form-group">
-          <label for="bio">Bio</label><br>
-          <textarea id="bio" name="bio" rows="3" cols="40" maxlength="150">Maximalist</textarea>
-          <!--
-            sınırlar burda yazıyor ama js ile dogrulanma getirilecek. 
-          -->
-        </div>
-
-        <button type="submit">Kaydet</button>
-        <!-- formu gonderme işlevi js -->
-      </form>
-    </section>
-
-
-    <!--  4. BÖLÜM: BUGÜNKÜ KOMBİNLERİ -->
+    <!--  3. BÖLÜM: BUGÜNKÜ KOMBİNLERİ -->
     <section>
       <h2>Bugünkü kombinleri</h2>
- 
-      <!-- ---------- KOMBİN KARTI 1 ---------- -->
-      <article>
-        <!--article: kendi başına anlamlı, tek bir içerik parçası (gonderi)-->
 
-        <p>
-          <button type="button">Sil</button>  <!-- kendi kombininde gorunecek işlev kazandırılacak -->
-        </p>
-        <img src="images/sample-fits/sample1.jpg" alt="sude'nin kombini" width="250">
-        <p>
-          Odak kolyelerde
-          <button type="button">Düzenle</button>
-          <!--type="button": formu göndermeyen düz buton. İşlevini JS verecek.-->
-        </p>
-        <p><small>09:41 · 3 oy</small></p>
-        <!--  ikincil bilgi -->
-
-
-
-        <section> 
-          <!-- yorumlar bolumu -->
-          <h3>Yorumlar</h3> 
-          <!-- h3: alt başlık -->
-
-          <ul>
-            <li>
-              <b>cevat:</b> fena
-              <button type="button">Yanıtla</button>
-            </li>
-            <li>
-              <b>zeynep:</b> cok iyi laayerlamıssın
-              <button type="button">Yanıtla</button>
-            </li>
-            <li>
-              <b>sude:</b> @zeynep saol yavrum
-              <button type="button">Yanıtla</button>
-            </li>
-          </ul>
-
-          <form>
-            <label for="comment-1">Yorum yaz</label>
-            <input type="text" id="comment-1" name="comment" placeholder="Yorumun...">
-            <button type="submit">Gönder</button>
-          </form>
-        </section>
-      </article>
-
-
-      <!-- ---------- KOMBİN KARTI 2 ---------- -->
-      <!-- Kart 1 ile aynı yapı-->
-      <article>
-        <p><button type="button">Sil</button></p>
-        <img src="images/sample-fits/sample11.jpg" alt="sude'nin akşam kombini" width="250">
-        <p>Akşam için değiştirdim <button type="button">Düzenle</button> </p> 
-        <p><small>18:20 · 1 oy</small></p>
-
-
-
-        <!-- YORUMLAR KISMI-->
-        <section>
-          <h3>Yorumlar</h3>
-          <p>Henüz yorum yok.</p>
-          <!-- js ile ayarlancak yorum yoksa bu mesaj-->
-
-          <form>
-            <!-- form: içindekiler "gönderilecek bir bilgi grubu". action yok, çünkü şimdilik bir yere gitmiyor. -->
-            <label for="comment-2">Yorum yaz</label>
-            <input type="text" id="comment-2" name="comment" placeholder="Yorumun...">
-            <!--input type="text": tek satırlık yazı kutusu.
-              id="comment-2": id sayfada BENZERSİZ olmalı-->
-            <button type="submit">Gönder</button>
-          </form>
-        </section>
-
-      </article>
+      <div id="profile-fits"></div>
+      <!-- 🎥9️⃣ Elle yazılmış 2 kart kaldırıldı. Kartları profile.js bu kişinin bugünkü kombinlerinden üretip buraya koyuyor
+           (foto, açıklama, saat · oy, yorumlar; Düzenle / Sil / oy / yorum yazma yok). -->
 
       <hr>
 
@@ -191,5 +92,6 @@
   <script src="storage.js"></script>
   <script src="session.js"></script>
   <!-- 🎥5️⃣ sıra önemli: seed (veri) → storage (veri işleri) → session (giriş yapılmadıysa index'e gönderir, Çıkış oturumu kapatır) -->
+  <script src="profile.js"></script> <!-- 🎥9️⃣ profili veriden doldurur; storage.js'teki fonksiyonları kullandığı için en sonda -->
 </body>
 </html>

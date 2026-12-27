@@ -160,7 +160,7 @@ async function removeVote(voter) {
 // Verilen günün kombinlerini oy sayısına göre çoktan aza sıralar ve sıra numarası verir.
 // Beraberlikte aynı sıra: oylar 3, 3, 1 ise sıralar 1, 1, 2.
 // Kazanan hiçbir yere kaydedilmez, her seferinde buradan hesaplanır.
-// Kullananlar: akıştaki sıralama tablosu (feed.js), profildeki kazanma sayısı (profile.js, 8. hafta).
+// Kullananlar: akıştaki sıralama tablosu (feed.js), profildeki kazanma sayısı (profile.js, 9. hafta).
 async function getRanking(date) {
   const fits = await getFits();
   const votes = await getVotes();
