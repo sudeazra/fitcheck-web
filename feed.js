@@ -32,7 +32,7 @@ function escapeHTML(text) {
 // --- Bugünün sıralaması tablosu ---
 // 🎥8️⃣ Plan 8. hafta "sıralama tablosunun verilerden oluşturulması".
 // getRanking'den bugünün sıralamasını alır, sadece oy almış kombinleri tabloya satır olarak yazar.
-// 1. sıradaki satır(lar)a class="birinci" verilir (9. haftada CSS ile sarı olacak).
+// 1. sıradaki satır(lar)a class="birinci" verilir (🎥9️⃣ style.css .birinci ile sarı).
 // showFeed her çalıştığında bunu da çağırır: oy verince tablo da anında değişir.
 const rankingBody = document.getElementById("ranking-body");
 

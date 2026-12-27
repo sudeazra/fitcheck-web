@@ -1,16 +1,25 @@
 /* FitCheck - ortak stil dosyası */
+/* 🎥9️⃣ Plan 7. hafta "sayfaların görünümünün geliştirilmesi" (9. haftada yapıldı): logo, kareli arka plan, başlık kutuları,
+   köşe bantları, büyük fotoğraf, form kutuları, küçük yorum butonları, ayrık satırlı tablo, kenar süsleri.
+   Cmd + F ile 9️⃣ aratınca hepsi bulunur. */
 
 body {
   font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
   line-height: 1.5;
-  background-color: var(--bej);
   color: var(--yazi);
+  /* 🎥9️⃣ Açık pembe kareli arka plan: resim yok, üst üste iki yarı saydam şerit (biri yatay, biri dikey) */
+  background-color: var(--zemin);
+  background-image:
+    linear-gradient(rgba(248, 200, 216, 0.35) 50%, transparent 50%),
+    linear-gradient(90deg, rgba(248, 200, 216, 0.35) 50%, transparent 50%);
+  background-size: 28px 28px;
 }
 
 h1 {
   font-family: "Noteworthy", "Snell Roundhand", "Ink Free", "Segoe Print", "Segoe Script", "Brush Script MT", cursive;
   font-size: 3rem;
   font-weight: 700;
+  margin: 16px 0 12px;   /* 🎥9️⃣ logonun üst ve alt boşluğu */
 }
 
 h2 {
@@ -43,7 +52,7 @@ small {
 
 /* Renk paleti */
 :root {
-  --bej: #f5ede0;
+  --zemin: #fdf3ee;   /* 🎥9️⃣ sayfa arka planı (bejin yerine) */
   --krem: #fffaf4;
   --yazi: #3a3330;
   --pembe-koyu: #b03a66;
@@ -54,11 +63,29 @@ small {
   --pastel-yesil: #cdebd3;
   --acik-mavi: #cfe7f3;
   --yazi-soluk: #6e6360;
+  --sari: #ffe8a8;    /* 🎥9️⃣ tabloda 1. sıra */
 }
 
 h1,
 h2 {
   color: var(--pembe-koyu);
+}
+
+/* 🎥9️⃣ Logo: başlıktaki yazının yerine resim (h1 > img), ortada */
+h1 img {
+  display: block;
+  margin: 0 auto;
+  height: auto;
+}
+
+/* 🎥9️⃣ Bölüm başlıkları krem kutu içinde, ortada. :not(.kart) → profildeki kart bölümlerinin başlıkları hariç */
+main > section:not(.kart) > h2 {
+  background-color: var(--krem);
+  border: 1px solid var(--pembe-acik);
+  border-radius: 12px;
+  padding: 8px 16px;
+  margin: 32px 0 28px;
+  text-align: center;
 }
 
 a {
@@ -74,7 +101,7 @@ a {
 /* Sayfa içeriği ortada */
 main {
   max-width: 700px;
-  margin: 0 auto;
+  margin: 24px auto 0;   /* 🎥9️⃣ üstten 24px: profildeki ilk kart menüye yapışmasın */
   padding: 0 16px;
 }
 
@@ -85,6 +112,16 @@ article {
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 24px;
+}
+
+/* 🎥9️⃣ Kombin fotoğrafı (akış, profil, geçmiş): en fazla 440px, ortada, kırpılmadan (height: auto) */
+article > img {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 12px;
 }
 
 /* Kart içindeki yorumlar bölümü */
@@ -103,6 +140,30 @@ button {
   border-radius: 8px;
   padding: 6px 12px;
   cursor: pointer;
+}
+
+/* 🎥9️⃣ Yorumlardaki Yanıtla / Sil daha küçük */
+.reply-button,
+.delete-button {
+  padding: 2px 8px;
+  font-size: 0.8rem;
+}
+
+/* 🎥9️⃣ Yazı ve seçim kutuları: pembe kenarlık; tıklanınca (:focus) koyu pembe kenarlık + açık pembe hale */
+input,
+select {
+  background-color: white;
+  color: var(--yazi);
+  border: 1.5px solid var(--pembe-acik);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--pembe-koyu);
+  box-shadow: 0 0 0 3px var(--pembe-acik);
 }
 
 
@@ -211,30 +272,59 @@ grid-template-columns: 1fr 1fr;
 gap: 16px;
 }
 
-.gecmis-gunler h2 {
-grid-column: 1 / -1;
-}
-
 
 /* Bugünün sıralaması tablosu */
+/* 🎥9️⃣ Ayrık satırlar: hücre çizgisi yok, her satır ayrı krem bir şerit, aralarında 8px boşluk */
 table {
 width: 100%;
-border-collapse: collapse;
-/* tek cizgi */
-background-color: var(--krem);
+border-collapse: separate;
+border-spacing: 0 8px;
 }
 
 th,
 td {
-border: 1px solid var(--pembe-acik);
 padding: 8px;
 text-align: center;
 vertical-align: middle;
 }
 
 thead th {
-/* baslık saturunun rengi */
-background-color: var(--acik-mavi);
+/* baslık satırı: zeminsiz, küçük koyu pembe yazı */
+padding: 0 8px;
+color: var(--pembe-koyu);
+font-size: 0.9rem;
+}
+
+td {
+background-color: var(--krem);
+}
+
+/* 🎥9️⃣ Şeridin sol ve sağ uçları yuvarlak */
+td:first-child {
+border-radius: 12px 0 0 12px;
+}
+
+td:last-child {
+border-radius: 0 12px 12px 0;
+font-weight: bold;
+}
+
+/* Hiç oy yokken çıkan tek hücreli satır: dört köşesi de yuvarlak, normal yazı */
+td[colspan] {
+border-radius: 12px;
+font-weight: normal;
+}
+
+/* 🎥9️⃣ Sıra numarası büyük, kalın, koyu pembe */
+td:first-child:not([colspan]) {
+font-size: 1.6rem;
+font-weight: bold;
+color: var(--pembe-koyu);
+}
+
+/* 🎥9️⃣ 1. sıra sarı: class="birinci"yi feed.js (showRanking) veriyor, beraberlikte 1. olanların hepsi alır */
+.birinci td {
+background-color: var(--sari);
 }
 
 td img {
@@ -252,30 +342,52 @@ position: relative;            /* bantlar bu karta göre yerleşsin */
 background-color: var(--krem);
 border: 1px solid var(--pembe-acik);
 border-radius: 12px;
-padding: 20px 16px 16px;
+padding: 34px 16px 16px;
+}
+
+/* 🎥9️⃣ Akıştaki kombin kartlarında da aynı bantlar var: position bantlar için, üst boşluk bant sığsın diye */
+#fit-list article {
+position: relative;
+padding-top: 34px;
+margin-bottom: 44px;
 }
 
 /* 🎥Köşelerdeki kareli bantlar: kartın önüne/arkasına eklenen iki boş süs kutusu */
 .paylas-kart::before,
-.paylas-kart::after {
+.paylas-kart::after,
+#fit-list article::before,
+#fit-list article::after {
 content: "";
 position: absolute;
-top: -10px;
-width: 70px;
-height: 22px;
+top: -14px;
+width: 110px;
+height: 32px;
 background-color: rgba(248, 200, 216, 0.9);
 background-image:
   linear-gradient(rgba(255, 255, 255, 0.5) 50%, transparent 50%),
   linear-gradient(90deg, rgba(255, 255, 255, 0.5) 50%, transparent 50%);
-background-size: 8px 8px;
+background-size: 10px 10px;
 }
-.paylas-kart::before {
-left: 18px;
+.paylas-kart::before,
+#fit-list article::before {
+left: 10px;
 transform: rotate(-9deg);
 }
-.paylas-kart::after {
-right: 18px;
+.paylas-kart::after,
+#fit-list article::after {
+right: 10px;
 transform: rotate(7deg);
+}
+
+/* 🎥9️⃣ Bant rengi kart sırasına göre döner: 1. pembe, 2. mint, 3. kırmızı, 4. yine pembe... */
+#fit-list article:nth-child(3n + 2)::before,
+#fit-list article:nth-child(3n + 2)::after {
+background-color: rgba(143, 214, 184, 0.9);
+}
+
+#fit-list article:nth-child(3n)::before,
+#fit-list article:nth-child(3n)::after {
+background-color: rgba(226, 88, 88, 0.85);
 }
 
 /* 🎥Fotoğraf seçme kutusu (label): simge ve yazılar alt alta, ortada */
@@ -333,9 +445,7 @@ gap: 8px;
 
 .paylas-satir input {
 flex: 1;
-padding: 8px 10px;
-border: 1.5px solid var(--pembe-acik);
-border-radius: 8px;
+min-width: 0;   /* 🎥9️⃣ dar telefonda kutu küçülebilsin, buton taşmasın */
 }
 
 .paylas-satir button {
@@ -354,19 +464,49 @@ margin: 8px 0 0;
 
 /* Mobil uyum: ekran 600px'ten darsa */
 @media (max-width: 600px) {
-h1 {
-  font-size: 2.2rem;
+/* 🎥9️⃣ logo telefonda biraz küçük */
+h1 img {
+  width: 200px;
 }
 
 .gecmis-gunler {
   grid-template-columns: 1fr;
 }
 
-textarea {
-  width: 100%;
-}
-
 input {
   max-width: 100%;
+}
+}
+
+
+/* 🎥9️⃣ Kenar süsleri: ekran en az 1100px genişse sayfanın iki yanında 8 küçük resim (images/stickers/).
+   Kareli arka planın üstüne ek katman olarak konuyor; HTML değişmedi. Dar ekranda (telefon, tablet) hiç çıkmaz. */
+@media (min-width: 1100px) {
+body {
+  background-image:
+    url("images/stickers/yildiz.png"),
+    url("images/stickers/cilek.png"),
+    url("images/stickers/yesilspiral.png"),
+    url("images/stickers/kalpler.png"),
+    url("images/stickers/yonca.png"),
+    url("images/stickers/elma.png"),
+    url("images/stickers/spiral.png"),
+    url("images/stickers/tirtil.png"),
+    linear-gradient(rgba(248, 200, 216, 0.35) 50%, transparent 50%),
+    linear-gradient(90deg, rgba(248, 200, 216, 0.35) 50%, transparent 50%);
+  background-position:
+    left 3vw top 8vh,
+    left 9vw top 32vh,
+    left 2.5vw top 57vh,
+    left 8vw top 78vh,
+    right 9vw top 9vh,
+    right 3vw top 30vh,
+    right 9vw top 56vh,
+    right 2.5vw top 82vh,
+    0 0,
+    0 0;
+  background-size: 95px, 105px, 105px, 110px, 105px, 100px, 80px, 140px, 28px 28px, 28px 28px;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+  background-attachment: fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed, scroll, scroll;
 }
 }
