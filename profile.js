@@ -44,6 +44,8 @@ async function showProfile() {
   avatar.alt = user.username + " profil fotoğrafı";
   document.getElementById("profile-name").textContent = user.username;
   document.getElementById("profile-bio").textContent = user.bio;
+  // "Geçmiş kombinlerini gör" linki bu kişinin geçmişine gitsin (history.js adresteki ?user='ı okuyor)
+  document.getElementById("history-link").href = "history.html?user=" + user.username;
 
   // --- İstatistikler ---
   // Toplam paylaşım: bu kişinin bütün kombinleri (bugün + geçmiş)
@@ -132,6 +134,6 @@ showProfile();
 //   eleman.appendChild(x)                x'i sayfaya, elemanın içine takar
 //   liste.filter / find / forEach / push kombinleri, kullanıcıyı, yorumları işler
 //   metin.replaceAll(a, b)               escapeHTML'de işaretleri değiştirir
-//   .src, .alt, .textContent, .innerHTML, .length (fonksiyon değil, özellik)
-//        resmin yolu / alt yazısı, içine yazı / HTML yaz, kaç eleman var
+//   .src, .alt, .href, .textContent, .innerHTML, .length (fonksiyon değil, özellik)
+//        resmin yolu / alt yazısı, linkin adresi, içine yazı / HTML yaz, kaç eleman var
 // ----------------------------------------------------------------------

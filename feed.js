@@ -75,6 +75,9 @@ async function showFeed() {
   // 2) Sadece tarihi bugün olan kombinler
   const todayFits = fits.filter(fit => fit.date === getToday());
 
+  // 🎥9️⃣ Kartları saate göre eskiden yeniye sırala (09:41 en üstte, en son paylaşılan en altta)
+  todayFits.sort((a, b) => a.time.localeCompare(b.time));
+
   // 🎥8️⃣ Benim bugünkü oyum (bugün oy vermediysem undefined): hangi kartta "Oyun burada" yazacağını bulmak için
   const myVote = votes.find(v => v.voter === currentUser && v.date === getToday());
 
@@ -341,6 +344,7 @@ fitForm.addEventListener("submit", async function (e) {
 //   🎥7️⃣ prompt("soru", "eski yazı")      küçük pencerede yazı sorar; Tamam → yazılan, İptal → null
 //   🎥7️⃣ confirm("soru")                  Tamam / İptal penceresi; Tamam → true, İptal → false
 //   🎥8️⃣ tr.className = "birinci"        etikete class verir (class="birinci" yazmakla aynı)
+//   🎥9️⃣ liste.sort(...) + a.localeCompare(b)   listeyi yazıya göre sıralar (burada saat: "09:41" < "10:30")
 //   .innerHTML, .textContent, .dataset, .length (fonksiyon değil, özellik)
 //        içine HTML yaz / yazı yaz / data- bilgisini oku / kaç eleman var
 

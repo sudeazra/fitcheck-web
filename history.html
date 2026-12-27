@@ -25,16 +25,18 @@
   </header>
 
   <main>
+    <!-- 🎥9️⃣ Plan 9. hafta "geçmiş sayfasının verilerden oluşturulması": sude'ye ait elle yazılmış 2 gün kaldırıldı;
+         seçilen kişinin geçmişini history.js veriden yazıyor. -->
 
     <!-- 1. BÖLÜM: KULLANICI SEÇİMİ -->
     <section>
       <h2>Kimin geçmişi?</h2>
 
-      <form>
-        <!-- seçilen kullanıcının geçmişini js gösterecek (9. hafta) -->
+      <form id="history-form"> <!-- 🎥9️⃣ id: history.js Göster'e basıldığını bu formdan dinliyor -->
         <label for="history-user">Kullanıcı seç</label>
         <select id="history-user" name="history-user">
-          <option value="sude" selected>sude</option>
+          <!-- 🎥9️⃣ "selected" kaldırıldı: ilk seçili kişiyi history.js belirliyor (?user= ya da giriş yapan) -->
+          <option value="sude">sude</option>
           <option value="gece">gece</option>
           <option value="zeynep">zeynep</option>
           <option value="bahar">bahar</option>
@@ -52,50 +54,12 @@
 
 
     <!-- 2. BÖLÜM: GEÇMİŞ KOMBİNLER -->
-    <section class="gecmis-gunler">
+    <section>
       <h2>Geçmiş kombinler</h2>
-      <!-- sahte veri, her gün ayrı section. js ile veriden gelecek -->
 
-      <!-- GÜN 1 -->
-      <section>
-        <h3>Dün</h3>
-
-        <article>
-          <img src="images/sample-fits/sample12.jpg" alt="sude'nin brunch kombini" width="250">
-          <p>Hafta sonu brunch için</p>
-          <p><small>10:05 · 4 oy</small></p>
-          <p><strong>🏆 Günün kazananı</strong></p>
-          <!-- rozet oylardan hesaplanacak -->
-
-          <section>
-            <h4>Yorumlar</h4>
-            <!-- geçmişte yorumlar sadece okunur -->
-            <ul>
-              <li><b>gece:</b> renkler cok iyi olmus</li>
-              <li><b>cevat:</b> bugunun kazananı belli</li>
-              <li><b>sude:</b> @cevat diyosunn</li>
-            </ul>
-          </section>
-        </article>
-      </section>
-
-
-      <!-- GÜN 2 -->
-      <section>
-        <h3>2 gün önce</h3>
-
-        <article>
-          <img src="images/sample-fits/sample13.jpg" alt="sude'nin trençkot kombini" width="250">
-          <p>Mor</p>
-          <p><small>08:50 · 1 oy</small></p>
-
-          <section>
-            <h4>Yorumlar</h4>
-            <p>Henüz yorum yok.</p>
-          </section>
-        </article>
-      </section>
-
+      <div id="history-days" class="gecmis-gunler"></div>
+      <!-- 🎥9️⃣ Boş yer: history.js her gün için bir section (tarih başlığı + kombin kartları) üretip buraya koyuyor.
+           Grid veren class="gecmis-gunler" section'dan bu div'e taşındı: günler yan yana dizilsin, başlık dışarıda kalsın. -->
     </section>
 
   </main>
@@ -108,5 +72,6 @@
   <script src="storage.js"></script>
   <script src="session.js"></script>
   <!-- 🎥5️⃣ sıra önemli: seed (veri) → storage (veri işleri) → session (giriş yapılmadıysa index'e gönderir, Çıkış oturumu kapatır) -->
+  <script src="history.js"></script> <!-- 🎥9️⃣ geçmişi veriden yazar; storage.js'teki fonksiyonları kullandığı için en sonda -->
 </body>
 </html>
